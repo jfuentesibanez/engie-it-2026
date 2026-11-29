@@ -38,7 +38,7 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - "Un capataz, no una fábrica": nota del second brain sobre atención continua al software en producción (2026).
 
 ## Slides explicativas y errores
-- Árbol de decisión, tres niveles de agente, cinco errores, cuatro fugas, siete palancas, gráfica por idioma, tres reglas del dato, seis problemas de flujos, dos de tres en Venn, guardarraíles y harness, prompt injection: adaptados del deck de Serveo (4 de noviembre de 2026). La gráfica de tokens por idioma viene de ese deck; su fuente original no está identificada (medir con textos reales).
+- Árbol de decisión, tres niveles de agente, cinco errores, cuatro fugas, siete palancas, gráfica por idioma, tres reglas del dato, seis problemas de flujos, dos de tres en Venn, guardarraíles y harness: adaptados del deck de Serveo (4 de noviembre de 2026). La gráfica de tokens por idioma viene de ese deck; su fuente original no está identificada (medir con textos reales).
 - El piloto eterno: MIT NANDA, "The GenAI Divide" (agosto de 2025): 95 % sin retorno; 67 % de éxito comprando a especialistas frente a 33 % construyendo dentro.
 - 22 días y 17 minutos; gobierno británico con 1.000 licencias de Copilot (72 % satisfechos, sin mejora medible): nota del second brain sobre rediseñar antes de automatizar (2026). Pendiente de contrastar con la fuente original.
 - Paradoja de Jevons: W. S. Jevons, "The Coal Question" (1865).
