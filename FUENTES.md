@@ -22,3 +22,4 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - **Encuesta Salt Security** (octubre de 2026, más de 380 responsables): 86 % con algún agente, 17,5 % puede pararlo automáticamente, 12,5 % puede trazarlo todo.
 - **Regla de dos de tres:** equipo de seguridad de IA de Meta (octubre de 2025), frente a la inyección de instrucciones.
 - **Árbol de decisión, guardarraíles/harness, identidad y métricas por agente:** adaptados del deck de Serveo.
+- **Context rot:** Chroma, "Context Rot: How Increasing Input Tokens Impacts LLM Performance" (2025), 18 modelos. Liu et al., "Lost in the Middle: How Language Models Use Long Contexts" (2023).

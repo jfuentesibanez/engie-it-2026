@@ -441,9 +441,9 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 
 <section class="slide steps shift-practice no-answer" data-title="Manos arriba"><div class="inner">
   <div class="practice-top"><div class="kicker">Manos arriba</div></div>
-  <div class="statement">¿Quién ha usado IA esta semana para…?</div>
-  <div class="practice-flow"><span>Escribir o contestar un correo</span><span>Resumir un documento o una reunión</span><span>Analizar un Excel</span></div>
-  <div class="practice-reveal step"><b>Y ahora la difícil</b><p>¿Quién tiene algo que la IA haga sola, cada semana, sin que se lo pida?</p></div>
+  <div class="statement">¿Quién ha…?</div>
+  <div class="practice-flow"><span>Montado un agente con sus documentos</span><span>Conectado un flujo a un modelo</span><span>Mirado cuánto consume lo que montó</span></div>
+  <div class="practice-reveal step"><b>Y ahora la difícil</b><p>¿Quién tiene un agente que actúe en un sistema, con dueño, métricas y un botón para pararlo?</p></div>
 </div></section>
 
 <section class="slide" data-chapter="Hoy" data-title="Hoy"><div class="inner">
@@ -479,30 +479,9 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="statement">Encontrar lo que repetís cada semana<br>y <strong>dejar de hacerlo a mano.</strong></div>
 </div></section>
 
-<section class="slide steps" data-title="Falta de contexto"><div class="inner">
-  <div class="kicker">Cuando la IA responde mal</div>
-  <div class="statement">Casi siempre le faltaba <strong>algo que tú sabías.</strong></div>
-  <div class="sub step">No es tonta. <strong>No le contamos lo que sabemos.</strong></div>
-</div></section>
-
-<section class="slide steps" data-title="Un buen encargo"><div class="inner">
-  <div class="kicker">Un buen encargo tiene cinco partes</div>
-  <ul class="lista compact labels">
-    <li class="step"><span class="n">CONTEXTO</span>Quién eres, para quién es, qué ha pasado antes</li>
-    <li class="step"><span class="n">OBJETIVO</span>Qué vas a decidir con la respuesta</li>
-    <li class="step"><span class="n">MATERIAL</span>Los documentos, no un resumen de memoria</li>
-    <li class="step"><span class="n">FORMATO</span>Tabla, correo, cinco líneas…</li>
-    <li class="step"><span class="n">CRITERIO</span>Qué es una buena respuesta, y qué no</li>
-  </ul>
-  <div class="sub step">Escríbelo una vez. <strong>Guárdalo. Reúsalo.</strong></div>
-</div></section>
-
-<section class="slide steps" data-title="Antes y después"><div class="inner">
-  <div class="kicker">El mismo encargo, dos veces</div>
-  <div class="dos" style="gap:3vw">
-    <div class="prompt bad"><small>Así</small>Resume las incidencias del mes.</div>
-    <div class="prompt good step"><small>Mejor así</small>Soy responsable de aplicaciones en una empresa de energía. Te adjunto el export de incidencias de noviembre. Agrúpalas por aplicación y por causa probable. Dame las cinco aplicaciones con más horas de soporte y, para cada una, si el problema parece de la aplicación, del proceso o del usuario. Una tabla de cinco filas. Si un dato no está en el fichero, dilo.</div>
-  </div>
+<section class="slide negro steps" data-title="El cuello de botella"><div class="inner">
+  <div class="statement">El cuello de botella ya no es el modelo.<br><strong>Es el contexto que le llega.</strong></div>
+  <div class="sub step">Del prompt engineering al <strong>context engineering.</strong></div>
 </div></section>
 
 <section class="slide steps" data-chapter="Context engineering" data-title="Context engineering"><div class="inner">
@@ -517,9 +496,25 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="sub step">Ni poco ni todo. <strong>Lo justo para esta tarea.</strong></div>
 </div></section>
 
-<section class="slide negro steps" data-title="Tokens"><div class="inner">
-  <div class="statement">La IA lee y escribe en <strong>tokens.</strong><br>Y cada token <strong>se paga.</strong></div>
-  <div class="sub step">1 token ≈ ¾ de palabra · 1 página ≈ 600 tokens · <strong>escribir cuesta 5 veces más que leer</strong></div>
+<section class="slide negro steps" data-title="Context rot"><div class="inner">
+  <div class="statement">Más contexto<br><strong>no es mejor contexto.</strong></div>
+  <div class="sub step">La precisión cae a medida que crece la entrada, <strong>mucho antes de llenar la ventana.</strong></div>
+  <div class="src">Chroma, “Context Rot”, 2025 · 18 modelos · Liu et al., “Lost in the Middle”, 2023</div>
+</div></section>
+
+<section class="slide steps" data-title="Tres formas de dar contexto"><div class="inner">
+  <div class="kicker">Tres formas de darle contexto a un agente</div>
+  <div class="trio">
+    <div class="step"><small>Ventana larga</small><b>Meterlo todo</b><span>Simple. Caro en cada llamada y se degrada con el tamaño</span></div>
+    <div class="step"><small>Recuperación (RAG)</small><b>Buscar lo relevante</b><span>Tan bueno como el índice, los metadatos y los permisos</span></div>
+    <div class="good step"><small>Herramientas (MCP)</small><b>Pedirlo cuando hace falta</b><span>El agente consulta el sistema. Requiere APIs y permisos por agente</span></div>
+  </div>
+  <div class="sub step">Las tres dependen de lo mismo: <strong>datos limpios, con dueño y con permisos.</strong></div>
+</div></section>
+
+<section class="slide negro steps" data-title="Lo que se relee"><div class="inner">
+  <div class="statement">Lo caro no es la pregunta.<br><strong>Es lo que el modelo relee.</strong></div>
+  <div class="sub step">Un agente relee su contexto en cada paso: 20 pasos × 50.000 tokens = <strong>un millón de tokens.</strong></div>
 </div></section>
 
 <section class="slide steps" data-title="Cuánto cuesta una buena pregunta"><div class="inner">
@@ -592,15 +587,16 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="sub step">En IT, muchos ya estáis en el 3. <strong>El salto está en el 4 y el 5.</strong></div>
 </div></section>
 
-<section class="slide steps" data-title="Qué es un agente"><div class="inner">
-  <div class="kicker">Un agente tiene cuatro piezas</div>
-  <div class="mult">
-    <div><b>Modelo</b><span>Entiende, razona, redacta</span></div><i>+</i>
-    <div><b>Instrucciones</b><span>Su propósito y sus reglas</span></div><i>+</i>
-    <div><b>Memoria</b><span>La conversación y tus documentos</span></div><i>+</i>
-    <div class="step"><b>Acciones</b><span>Escribe, envía, registra</span></div>
-  </div>
-  <div class="sub step">Recibe, razona, actúa, comprueba. <strong>Y repite hasta cumplir el objetivo.</strong></div>
+<section class="slide steps" data-title="Lo difícil no es el modelo"><div class="inner">
+  <div class="kicker">Un agente es un modelo en un bucle con herramientas. Lo difícil es todo lo demás</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">CONTEXTO</span>Qué ve en cada paso, y qué no</li>
+    <li class="step"><span class="n">HERRAMIENTAS</span>APIs, MCP y flujos: qué puede consultar y qué puede tocar</li>
+    <li class="step"><span class="n">PERMISOS</span>En nombre de quién actúa y con qué límites</li>
+    <li class="step"><span class="n">EVALUACIÓN</span>Casos con la respuesta buena, en cada cambio</li>
+    <li class="step"><span class="n">OBSERVABILIDAD</span>Qué hizo, cuánto costó y cuándo falló</li>
+  </ul>
+  <div class="sub step">El modelo se cambia en una línea. <strong>El resto es trabajo de IT.</strong></div>
 </div></section>
 
 <section class="slide steps" data-title="Hace falta un agente"><div class="inner">
@@ -610,24 +606,25 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
     <li class="step"><span class="n">02</span>Reglas fijas, siempre igual<small>Un flujo de Power Automate. No necesita razonar, necesita ejecutarse</small></li>
     <li class="step"><span class="n">03</span>Pocas fuentes, un propósito<small>Agent Builder</small></li>
     <li class="step"><span class="n">04</span>Varias fuentes, acciones y usuarios<small>Copilot Studio</small></li>
+    <li class="step"><span class="n">05</span>Integración profunda y evaluación en producción<small>Microsoft Foundry, con código. Terreno vuestro</small></li>
   </ul>
   <div class="sub step">No todo lo que se puede hacer con un agente <strong>debe hacerse con un agente.</strong></div>
 </div></section>
 
 <section class="slide steps shift-practice no-answer" data-title="Cada lunes"><div class="inner">
-  <div class="practice-top"><div class="kicker">Un ejemplo pequeño</div></div>
-  <div class="statement">Cada lunes le preguntas a la IA:<br><strong>“¿Qué correos tengo sin contestar?”</strong></div>
-  <div class="practice-reveal step"><b>Escalón 4</b><p>Escríbelo una vez y prográmalo. Cada lunes a las 8: peticiones sin respuesta, lo que prometiste y a quién.</p><p class="practice-debate">¿Qué le preguntas a la IA todas las semanas?</p></div>
+  <div class="practice-top"><div class="kicker">Escalón 4, en IT</div></div>
+  <div class="statement">Cada lunes, alguien cruza a mano<br><strong>tickets, alertas y cambios desplegados.</strong></div>
+  <div class="practice-reveal step"><b>Un agente programado</b><p>Cada lunes a las 8: incidencias que se repiten, qué cambio coincide con cada pico y qué aplicaciones empeoran. Solo lee, con una cuenta de servicio.</p><p class="practice-debate">¿Qué cruzáis a mano cada semana?</p></div>
 </div></section>
 
 <section class="slide steps" data-chapter="Lo que ya tenéis" data-title="Lo que ya tenéis"><div class="inner">
   <div class="kicker">Lo que ya tenéis</div>
   <ul class="lista compact labels">
-    <li class="step"><span class="n">COPILOT</span>Busca en tu correo, Teams y documentos<small>Encuentra lo que no recuerdas dónde está</small></li>
-    <li class="step"><span class="n">EXCEL</span>Copilot dentro de la hoja<small>Y puedes elegir el modelo</small></li>
-    <li class="step"><span class="n">AGENTES</span>Tu instrucción + tus documentos = tu agente<small>Agent Builder, sin programar</small></li>
-    <li class="step"><span class="n">PORTAL</span>El portal de IA del grupo<small>Agentes publicados por otros equipos, listos para usar</small></li>
-    <li class="step"><span class="n">STUDIO</span>Agentes con flujos y conexiones<small>Copilot Studio y Power Automate</small></li>
+    <li class="step"><span class="n">COPILOT M365</span>Razona sobre correo, Teams y SharePoint<small>Con los permisos de cada usuario: lo que está mal compartido, aparece</small></li>
+    <li class="step"><span class="n">EXCEL</span>Copilot dentro de la hoja<small>Con selección de modelo</small></li>
+    <li class="step"><span class="n">AGENTES</span>Agent Builder y Copilot Studio<small>Del agente con documentos al agente con acciones</small></li>
+    <li class="step"><span class="n">FLUJOS</span>Power Automate<small>Lo determinista, fuera del modelo</small></li>
+    <li class="step"><span class="n">PORTAL</span>El portal de IA del grupo<small>Sobre Azure, con tienda de agentes de otros equipos</small></li>
   </ul>
 </div></section>
 
@@ -651,11 +648,12 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 <section class="slide steps" data-chapter="Comprobar sin revisarlo todo" data-title="Comprobar sin revisarlo todo"><div class="inner">
   <div class="kicker">Comprobar sin revisarlo todo</div>
   <ul class="lista compact labels">
-    <li class="step"><span class="n">FUENTE</span>Pide el documento y la página de cada dato</li>
-    <li class="step"><span class="n">LÍMITES</span>“Si no está en el material, dilo”</li>
-    <li class="step"><span class="n">CRÍTICO</span>Una segunda IA busca los fallos de la primera</li>
-    <li class="step"><span class="n">MUESTRA</span>Pocos casos, a fondo. No todo, por encima</li>
-    <li class="step"><span class="n">TRAMPA</span>Mete un error conocido y mira si lo encuentra</li>
+    <li class="step"><span class="n">EVALS</span>30 casos con la respuesta buena. Se pasan en cada cambio de prompt o de modelo</li>
+    <li class="step"><span class="n">FUENTE</span>Cada dato, con su documento y su página</li>
+    <li class="step"><span class="n">JUEZ</span>Un segundo modelo busca los fallos del primero</li>
+    <li class="step"><span class="n">SALIDA</span>Formato validado antes de tocar ningún sistema</li>
+    <li class="step"><span class="n">MUESTRA</span>En producción, pocos casos a fondo cada semana</li>
+    <li class="step"><span class="n">TRAMPA</span>Un error conocido, metido a propósito</li>
   </ul>
   <div class="sub step">El paracaídas se revisa. <strong>No se desmonta cada vez.</strong></div>
 </div></section>
