@@ -407,9 +407,10 @@ body.dark-slide .rail span.now { color:#00AAFF; border-color:#00AAFF; }
 /* ENGIE accents */
 #barra { background:linear-gradient(90deg,#00AAFF,#23D2B5); }
 .cover::after { content:''; position:absolute; left:0; right:0; bottom:0; height:10px; background:linear-gradient(90deg,#00AAFF,#23D2B5); }
-.cover .brand { position:absolute; left:7vw; bottom:7vh; font-size:clamp(22px,2.4vw,34px); font-weight:700; letter-spacing:.22em; color:#00AAFF; }
-.foot b { color:#0079C8; letter-spacing:.22em; }
-body.dark-slide .foot b { color:#00AAFF; }
+.cover .brand { position:absolute; right:6vw; top:8vh; height:clamp(44px,8vh,90px); width:auto; }
+.foot img.logo { height:15px; opacity:1; filter:none; }
+.foot img.logo.w, body.dark-slide .foot img.logo.b { display:none; }
+body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 .prompt { font-family:"SF Mono",Menlo,"Courier New",monospace; font-size:clamp(14px,1.45vw,20px); line-height:1.5; background:#fff; border:1px solid var(--line); padding:2.4vh 1.8vw; }
 .prompt.bad { border-left:4px solid var(--rust); color:var(--grey); }
 .prompt.good { border-left:4px solid var(--brass); }
@@ -420,7 +421,7 @@ body.dark-slide .foot b { color:#00AAFF; }
 </head>
 <body>
 <div id="barra"></div>
-<div class="foot"><b>ENGIE</b> IT · Taller de IA</div>
+<div class="foot"><img class="logo b" src="img/engie-logo.png" alt="ENGIE"><img class="logo w" src="img/engie-logo-white.png" alt="ENGIE"> IT · Taller de IA</div>
 <div id="pag"></div>
 <div class="rail" id="rail"><span>1 · Deja de repetirte</span><span>2 · No parchees, rediseña</span><span>3 · Crea valor nuevo</span></div>
 
@@ -431,7 +432,7 @@ body.dark-slide .foot b { color:#00AAFF; }
   <div class="gigante">De apagar fuegos<br><strong><span class="crt-accent" data-text="a crear valor.">a crear valor.</span></strong></div>
   <div class="presenter">Javier Fuentes Ibáñez</div>
 </div>
-<div class="brand">ENGIE</div>
+<img class="brand" src="img/engie-logo.png" alt="ENGIE">
 </section>
 
 <section class="slide negro" data-title="Para qué"><div class="inner">
@@ -840,7 +841,7 @@ body.dark-slide .foot b { color:#00AAFF; }
   <div class="gigante">Gracias.</div>
   <div class="presenter">Javier Fuentes Ibáñez</div>
 </div>
-<div class="brand">ENGIE</div>
+<img class="brand" src="img/engie-logo.png" alt="ENGIE">
 </section>
 
 <script src="stage.js"></script>
