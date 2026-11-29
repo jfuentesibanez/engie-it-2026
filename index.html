@@ -1130,10 +1130,15 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="sub step">Ni poco ni todo. <strong>Lo justo para esta tarea.</strong></div>
 </div></section>
 
-<section class="slide negro steps" data-title="Context rot"><div class="inner">
-  <div class="statement">Más contexto<br><strong>no es mejor contexto.</strong></div>
-  <div class="sub step">La precisión cae a medida que crece la entrada, <strong>mucho antes de llenar la ventana.</strong></div>
-  <div class="src">Chroma, “Context Rot”, 2025 · 18 modelos · Liu et al., “Lost in the Middle”, 2023</div>
+<section class="slide steps" data-title="Context rot"><div class="inner">
+  <div class="kicker">Más contexto no es mejor contexto</div>
+  <div class="trio">
+    <div class="bad step"><small>Con 32.000 tokens</small><b>10 de 12</b><span>modelos caen por debajo de la mitad de su nota con textos cortos<i style="margin-top:.6vh">NoLiMa, 2025</i></span></div>
+    <div class="bad step"><small>GPT-4o, misma prueba</small><b>99 % → 70 %</b><span>solo por alargar el texto<i style="margin-top:.6vh">NoLiMa, 2025</i></span></div>
+    <div class="step"><small>Regla práctica</small><b>30–40 %</b><span>de la ventana: a partir de ahí, compactar o empezar de nuevo<i style="margin-top:.6vh">Heurística de quienes programan con agentes</i></span></div>
+  </div>
+  <div class="sub step">La precisión cae al crecer la entrada, <strong>mucho antes de llenar la ventana.</strong></div>
+  <div class="src">También: RULER (NVIDIA, 2024), Chroma “Context Rot” (2025, 18 modelos). Los modelos de 2026 aguantan más, pero el patrón sigue.</div>
 </div></section>
 
 <section class="slide steps" data-title="Tres formas de dar contexto"><div class="inner">
@@ -1149,9 +1154,9 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 <section class="slide steps" data-title="Tres reglas del dato"><div class="inner">
   <div class="kicker">Tres reglas del dato que no se saltan</div>
   <div class="reglas">
-    <div class="step"><i>1</i><div><b>El dato tiene dueño</b><span>Antes de conectar, una persona o equipo responsable. Sin dueño, no hay conexión.</span></div><p><small>Prueba ácida</small>¿Quién responde si lo que lee el agente está mal?</p></div>
-    <div class="step"><i>2</i><div><b>El permiso es del usuario, no del agente</b><span>Lo que lee y escribe lo decide quien lo usa, no quien lo construyó.</span></div><p><small>Prueba ácida</small>¿Ese usuario puede verlo sin el agente?</p></div>
-    <div class="step"><i>3</i><div><b>La huella queda registrada</b><span>Toda consulta y acción, trazada: quién, qué y cuándo.</span></div><p><small>Prueba ácida</small>¿Podéis decir dentro de dos meses qué hizo?</p></div>
+    <div class="step"><i>1</i><div><b>El dato tiene dueño</b><span>Antes de conectar, una persona o equipo responsable. Sin dueño, no hay conexión.</span></div><p><small>Acid test</small>¿Quién responde si lo que lee el agente está mal?</p></div>
+    <div class="step"><i>2</i><div><b>El permiso es del usuario, no del agente</b><span>Lo que lee y escribe lo decide quien lo usa, no quien lo construyó.</span></div><p><small>Acid test</small>¿Ese usuario puede verlo sin el agente?</p></div>
+    <div class="step"><i>3</i><div><b>La huella queda registrada</b><span>Toda consulta y acción, trazada: quién, qué y cuándo.</span></div><p><small>Acid test</small>¿Podéis decir dentro de dos meses qué hizo?</p></div>
   </div>
 </div></section>
 

@@ -22,7 +22,7 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - **Encuesta Salt Security** (octubre de 2026, más de 380 responsables): 86 % con algún agente, 17,5 % puede pararlo automáticamente, 12,5 % puede trazarlo todo.
 - **Regla de dos de tres:** equipo de seguridad de IA de Meta (octubre de 2025), frente a la inyección de instrucciones.
 - **Árbol de decisión, guardarraíles/harness, identidad y métricas por agente:** adaptados del deck de Serveo.
-- **Context rot:** Chroma, "Context Rot: How Increasing Input Tokens Impacts LLM Performance" (2025), 18 modelos. Liu et al., "Lost in the Middle: How Language Models Use Long Contexts" (2023).
+- **Context rot:** NoLiMa (Modarressi et al., Adobe, 2025, arXiv 2502.05167): a 32K, 10 de 12 modelos bajo el 50 % de su base; GPT-4o 99,3 % → 69,7 %. RULER (Hsieh et al., NVIDIA, 2024): la mitad de 17 modelos no rinde a 32K. Regla del 30–40 %: heurística de practicantes ("dumb zone", Dex Horthy). Chroma, "Context Rot: How Increasing Input Tokens Impacts LLM Performance" (2025), 18 modelos. Liu et al., "Lost in the Middle: How Language Models Use Long Contexts" (2023).
 
 ## IA en la sombra
 - MIT NANDA, "The GenAI Divide: State of AI in Business 2025" (agosto de 2025): 40 % de empresas con licencia oficial; empleados de más del 90 % usan IA personal.
