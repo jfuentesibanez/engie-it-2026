@@ -417,13 +417,41 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 .prompt small { display:block; font-family:var(--sans); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin-bottom:1.2vh; }
 .prompt.bad small { color:var(--rust); } .prompt.good small { color:var(--brass); }
 .trio.cases span { font-size:clamp(13px,1.3vw,19px); }
+
+/* restructure: quiz with four options, tables, matrix, solution card */
+.practice-flow.four { grid-template-columns:repeat(4,1fr); }
+.statement.quiz { font-size:clamp(26px,3.4vw,50px); }
+.tabla { width:100%; border-collapse:collapse; margin-top:2.6vh; font-size:clamp(12px,1.3vw,19px); }
+.tabla th { text-align:left; font-size:.7em; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); padding:.9vh .8vw; border-bottom:2px solid var(--ink); }
+.tabla td { padding:1.1vh .8vw; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.3; color:var(--ink); }
+.tabla td:first-child { font-weight:700; white-space:nowrap; }
+.tabla.vs td:nth-child(2) { color:var(--grey); }
+.tabla.vs td:nth-child(3) { font-weight:600; }
+.matriz { display:grid; grid-template-columns:2.2em 1fr 1fr; grid-template-rows:1fr 1fr auto; gap:8px; height:46vh; margin-top:2.4vh; }
+.matriz .ax-y { grid-row:1 / 3; grid-column:1; writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+.matriz .q { border:1px solid var(--line); background:#fff; padding:1.6vh 1.2vw; display:flex; flex-wrap:wrap; align-content:flex-start; gap:.6vw; }
+.matriz .q b { width:100%; font-size:clamp(12px,1vw,15px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); margin-bottom:.4vh; }
+.matriz .q-ya { grid-row:1; grid-column:2; border-color:#0079C8; border-width:2px; } .matriz .q-ya b { color:#0079C8; }
+.matriz .q-pr { grid-row:1; grid-column:3; }
+.matriz .q-si { grid-row:2; grid-column:2; }
+.matriz .q-no { grid-row:2; grid-column:3; border-color:var(--rust); } .matriz .q-no b { color:var(--rust); }
+.matriz .ax-x { grid-row:3; grid-column:2 / 4; text-align:right; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey); }
+.matriz .leyenda { grid-row:3; grid-column:2; display:flex; gap:.6vw; }
+.chip { display:inline-block; padding:.5vh .8vw; font-size:clamp(12px,1.15vw,17px); color:#fff; border-radius:2px; height:fit-content; }
+.chip.ef { background:#6E7B87; } .chip.mj { background:#0079C8; } .chip.vn { background:#14967F; }
+.ficha { display:grid; grid-template-columns:repeat(4,1fr); gap:.9vw; margin-top:2.6vh; }
+.ficha div { border:1px solid var(--line); background:#fff; padding:1.4vh 1vw; font-size:clamp(11px,1.05vw,15px); line-height:1.3; color:var(--grey); }
+.ficha div i { font-style:normal; display:block; font-size:.8em; font-weight:700; letter-spacing:.14em; color:var(--brass); }
+.ficha div b { display:block; color:var(--ink); font-size:1.25em; margin:.3vh 0 .4vh; }
+.ficha div.new { border-color:var(--rust); } .ficha div.new i { color:var(--rust); }
+@media (max-width:760px) { .practice-flow.four, .ficha { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
 <div id="barra"></div>
 <div class="foot"><img class="logo b" src="img/engie-logo.png" alt="ENGIE"><img class="logo w" src="img/engie-logo-white.png" alt="ENGIE"> IT · Taller de IA</div>
 <div id="pag"></div>
-<div class="rail" id="rail"><span>1 · Deja de repetirte</span><span>2 · No parchees, rediseña</span><span>3 · Crea valor nuevo</span></div>
+<div class="rail" id="rail"><span>1 · Qué tenemos y cuándo usarlo</span><span>2 · Qué hacemos primero</span><span>3 · De la demo a producción</span></div>
 
 <!-- ============================ APERTURA ============================ -->
 
@@ -449,9 +477,9 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 <section class="slide" data-chapter="Hoy" data-title="Hoy"><div class="inner">
   <div class="kicker">Hoy · tres bloques</div>
   <ul class="lista agenda">
-    <li><span class="n">01</span>Deja de repetirte<small>Actividad 1 · Vuestro mapa de tareas repetidas</small></li>
-    <li><span class="n">02</span>No parchees, rediseña<small>Actividad 2 · Un proceso, desde cero</small></li>
-    <li><span class="n">03</span>Crea valor nuevo<small>Actividad 3 · Vuestra cartera de casos</small></li>
+    <li><span class="n">01</span>Qué tenemos y cuándo usarlo<small>Actividad 1 · Vuestros casos candidatos</small></li>
+    <li><span class="n">02</span>Qué hacemos primero<small>Actividad 2 · Coste, beneficio y prioridad</small></li>
+    <li><span class="n">03</span>De la demo a producción<small>Actividad 3 · La ficha de solución</small></li>
   </ul>
 </div></section>
 
@@ -468,48 +496,214 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="statement">Menos gente, más demanda.<br><strong>No se arregla trabajando más.<br>Se arregla <span class="crt-accent" data-text="cambiando el trabajo." style="font-weight:700">cambiando el trabajo.</span></strong></div>
 </div></section>
 
-<!-- ============================ BLOQUE 1 ============================ -->
-
-<section class="slide chapter" data-act="1" data-chapter="1 · Deja de repetirte"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="1">1</span></div><div class="inner">
-  <div class="gigante">Deja de<br><strong><span class="crt-accent" data-text="repetirte.">repetirte.</span></strong></div>
+<section class="slide chapter" data-act="1" data-chapter="1 · Qué tenemos y cuándo usarlo"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="1">1</span></div><div class="inner">
+  <div class="gigante">Qué tenemos<br><strong><span class="crt-accent" data-text="y cuándo usarlo.">y cuándo usarlo.</span></strong></div>
 </div></section>
 
 <section class="slide" data-title="Objetivo · bloque 1"><img class="art" src="img/art-chair.png" alt="Una silla de oficina con una chaqueta en el respaldo" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
   <div class="kicker">Objetivo</div>
-  <div class="statement">Encontrar lo que repetís cada semana<br>y <strong>dejar de hacerlo a mano.</strong></div>
+  <div class="statement">Saber qué herramienta usar para cada caso.<br><strong>Y cuándo, ninguna.</strong></div>
 </div></section>
 
-<section class="slide negro steps" data-title="El cuello de botella"><div class="inner">
-  <div class="statement">El cuello de botella ya no es el modelo.<br><strong>Es el contexto que le llega.</strong></div>
-  <div class="sub step">Del prompt engineering al <strong>context engineering.</strong></div>
+<section class="slide steps" data-chapter="Mapa de herramientas" data-title="Mapa de herramientas"><div class="inner">
+  <div class="kicker">Lo que ya tenéis</div>
+  <table class="tabla">
+    <tr><th>Herramienta</th><th>Para qué</th><th>Con qué datos</th><th>Actúa</th><th>Quién la monta</th></tr>
+    <tr class="step"><td>Copilot M365</td><td>Asistir a una persona en Word, Excel, Outlook y Teams</td><td>Lo que esa persona puede ver</td><td>No</td><td>Nadie</td></tr>
+    <tr class="step"><td>AI Studio</td><td>El portal de IA de ENGIE, con tienda de agentes</td><td>Lo que subes, hasta C3</td><td>No</td><td>Nadie, o el grupo</td></tr>
+    <tr class="step"><td>Agent Builder</td><td>Agentes ligeros sobre documentos</td><td>SharePoint, OneDrive, pocas fuentes</td><td>Poco</td><td>Un usuario con criterio</td></tr>
+    <tr class="step"><td>Power Automate</td><td>Lo que tiene reglas fijas</td><td>Conectores</td><td>Sí</td><td>Usuario avanzado o IT</td></tr>
+    <tr class="step"><td>Copilot Studio</td><td>Agentes con varias fuentes, lógica y acciones</td><td>SharePoint, Dataverse, APIs</td><td>Sí</td><td>Perfil avanzado o IT</td></tr>
+    <tr class="step"><td>Copilot Cowork</td><td>Un agente que trabaja solo en tareas largas</td><td>M365</td><td>Sí</td><td>Piloto, con control de consumo</td></tr>
+    <tr class="step"><td>Foundry</td><td>Agentes con código, integración profunda y evaluación</td><td>Lo que conectéis en Azure</td><td>Sí</td><td>IT</td></tr>
+  </table>
 </div></section>
 
-<section class="slide steps" data-chapter="Context engineering" data-title="Context engineering"><div class="inner">
-  <div class="kicker">Context engineering · lo que la IA tiene delante</div>
-  <ul class="lista compact labels">
-    <li class="step"><span class="n">INSTRUCCIONES</span>Quién es, qué reglas sigue, qué no debe hacer</li>
-    <li class="step"><span class="n">DOCUMENTOS</span>Los justos para esta tarea</li>
-    <li class="step"><span class="n">HISTORIAL</span>Todo lo dicho en la conversación</li>
-    <li class="step"><span class="n">HERRAMIENTAS</span>Correo, SharePoint, Jira, SAP…</li>
-    <li class="step"><span class="n">MEMORIA</span>Lo que recuerda de una vez para otra</li>
+<section class="slide negro" data-title="La etiqueta"><div class="inner">
+  <div class="statement">Antes de pegar un documento,<br><strong>mira su <span class="crt-accent" data-text="etiqueta." style="font-weight:700">etiqueta.</span></strong></div>
+  <div class="sub">Cada nivel de confidencialidad tiene sus herramientas.</div>
+</div></section>
+
+<section class="slide steps" data-title="La escalera"><div class="inner">
+  <div class="kicker">Cinco escalones</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>Pregunta suelta<small>Cada vez empiezas de cero</small></li>
+    <li class="step"><span class="n">02</span>Instrucción guardada<small>Tu mejor encargo, listo para reutilizar</small></li>
+    <li class="step"><span class="n">03</span>Agente con conocimiento<small>Tus documentos y tus criterios, siempre cargados</small></li>
+    <li class="step"><span class="n">04</span>Agente que trabaja solo<small>Con calendario y herramientas: “cada lunes a las 8…”</small></li>
+    <li class="step"><span class="n">05</span>Proceso rediseñado<small>La IA hace lo repetitivo. La persona, las excepciones</small></li>
   </ul>
-  <div class="sub step">Ni poco ni todo. <strong>Lo justo para esta tarea.</strong></div>
+  <div class="sub step">En IT, muchos ya estáis en el 3. <strong>El salto está en el 4 y el 5.</strong></div>
 </div></section>
 
-<section class="slide negro steps" data-title="Context rot"><div class="inner">
-  <div class="statement">Más contexto<br><strong>no es mejor contexto.</strong></div>
-  <div class="sub step">La precisión cae a medida que crece la entrada, <strong>mucho antes de llenar la ventana.</strong></div>
-  <div class="src">Chroma, “Context Rot”, 2025 · 18 modelos · Liu et al., “Lost in the Middle”, 2023</div>
+<section class="slide steps" data-title="Hace falta un agente"><div class="inner">
+  <div class="kicker">¿Hace falta un agente?</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>Decide una persona en el momento<small>Copilot en Word, Excel, Outlook o Teams. No hay nada que construir</small></li>
+    <li class="step"><span class="n">02</span>Reglas fijas, siempre igual<small>Un flujo de Power Automate. No necesita razonar, necesita ejecutarse</small></li>
+    <li class="step"><span class="n">03</span>Pocas fuentes, un propósito<small>Agent Builder</small></li>
+    <li class="step"><span class="n">04</span>Varias fuentes, acciones y usuarios<small>Copilot Studio</small></li>
+    <li class="step"><span class="n">05</span>Integración profunda y evaluación en producción<small>Microsoft Foundry, con código. Terreno vuestro</small></li>
+  </ul>
+  <div class="sub step">No todo lo que se puede hacer con un agente <strong>debe hacerse con un agente.</strong></div>
 </div></section>
 
-<section class="slide steps" data-title="Tres formas de dar contexto"><div class="inner">
-  <div class="kicker">Tres formas de darle contexto a un agente</div>
-  <div class="trio">
-    <div class="step"><small>Ventana larga</small><b>Meterlo todo</b><span>Simple. Caro en cada llamada y se degrada con el tamaño</span></div>
-    <div class="step"><small>Recuperación (RAG)</small><b>Buscar lo relevante</b><span>Tan bueno como el índice, los metadatos y los permisos</span></div>
-    <div class="good step"><small>Herramientas (MCP)</small><b>Pedirlo cuando hace falta</b><span>El agente consulta el sistema. Requiere APIs y permisos por agente</span></div>
+<section class="slide negro steps" data-title="Tokens para lo sorprendente"><div class="inner">
+  <div class="statement">Gasta tokens solo en lo sorprendente.<br><strong>Lo predecible, al software de siempre.</strong></div>
+  <div class="sub step">Muchos proyectos fallan por lo contrario: <strong>pasarlo todo por el modelo.</strong></div>
+  <div class="src">Alex Komoroske, noviembre de 2026</div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · facturas"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 1 de 4</div></div>
+  <div class="statement quiz">Cada mes, cruzar cientos de facturas del acuerdo marco con su pedido y su sede.</div>
+  <div class="practice-flow four"><span>Copilot en Excel</span><span data-answer>Power Automate</span><span>Agent Builder</span><span>Copilot Studio</span></div>
+  <div class="practice-reveal step"><b>Power Automate, y el modelo solo en las excepciones</b><p>El cruce tiene reglas. Lo que no cuadra va a un modelo que explica por qué, y a una persona.</p></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · informe mensual"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 2 de 4</div></div>
+  <div class="statement quiz">El informe mensual del área, que ya sale casi solo de Jira.</div>
+  <div class="practice-flow four"><span>Copilot</span><span>Power Automate</span><span>Un agente nuevo</span><span data-answer>Nada</span></div>
+  <div class="practice-reveal step"><b>Nada</b><p>Ya está resuelto. Rehacerlo con IA es gastar tokens en algo predecible.</p></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · dudas de IT"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 3 de 4</div></div>
+  <div class="statement quiz">Las dudas que os llegan y cuya respuesta ya está en vuestros procedimientos.</div>
+  <div class="practice-flow four"><span>Copilot</span><span>Power Automate</span><span data-answer>Agent Builder</span><span>Copilot Studio</span></div>
+  <div class="practice-reveal step"><b>Agent Builder</b><p>Pocas fuentes y un propósito. Si además tiene que abrir el ticket, Copilot Studio.</p></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Qué usaríais · auditoría"><div class="inner">
+  <div class="practice-top"><div class="kicker">¿Qué usaríais? · 4 de 4</div></div>
+  <div class="statement quiz">La auditoría de 150 activos: rellenar cuestionarios y revisar si cada evidencia sirve.</div>
+  <div class="practice-flow four"><span>Copilot</span><span>Power Automate</span><span>Agent Builder</span><span data-answer>Copilot Studio</span></div>
+  <div class="practice-reveal step"><b>Copilot Studio, con revisión humana</b><p>Varias fuentes, criterio sobre cada evidencia y escritura en un registro. Lo que es dudoso, a una persona.</p></div>
+</div></section>
+
+<section class="slide steps" data-title="Lo que no conviene delegar"><img class="art" src="img/art-ladder.png" alt="Una escalera con los peldaños de abajo rotos" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner">
+  <div class="kicker">Lo que no conviene delegar</div>
+  <div class="statement">El criterio no se enseña.<br>Se <strong>fabrica</strong> haciendo el trabajo.</div>
+  <div class="sub step">Si la IA lee todos los CV, ¿quién aprende a leerlos?<br><strong>Decide qué sigues haciendo tú, a propósito.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 1 · Casos candidatos" data-title="Actividad 1 · Casos candidatos"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 1</div>
+    <div class="statement">Por grupo, <strong>cinco casos candidatos.</strong> Lo que repetís y lo que hoy no hacéis.</div>
+    <div class="boxes">
+      <div><b>Caso</b>Qué se hace, con qué datos y cada cuánto</div>
+      <div><b>Tipo</b>Más barato, mejor o distinto</div>
+      <div><b>Herramienta</b>La del árbol. O ninguna</div>
+      <div class="new"><b>Por qué</b>Qué la descarta frente a las otras</div>
+    </div>
   </div>
-  <div class="sub step">Las tres dependen de lo mismo: <strong>datos limpios, con dueño y con permisos.</strong></div>
+  <div class="timer" data-minutes="15"></div>
+</div></section>
+
+<section class="slide steps" data-title="Puesta en común 1"><div class="inner">
+  <div class="act-tag">Actividad 1 · en voz alta</div>
+  <div class="statement">Un caso en el que la respuesta fue <strong>ninguna herramienta.</strong></div>
+  <div class="sub">Y otro en el que dudasteis <strong>entre dos.</strong></div>
+</div></section>
+
+<section class="slide negro" data-title="Fin del bloque 1"><div class="inner">
+  <div class="statement">No todo lo que se puede hacer con IA<br><strong>debe hacerse con <span class="crt-accent" data-text="IA." style="font-weight:700">IA.</span></strong></div>
+</div></section>
+
+<section class="slide negro" data-chapter="Pausa" data-title="Pausa"><div class="inner">
+  <div class="gigante">Café.</div>
+</div></section>
+
+<section class="slide chapter" data-act="2" data-chapter="2 · Qué hacemos primero"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="2">2</span></div><div class="inner">
+  <div class="gigante">Qué hacemos<br><strong><span class="crt-accent" data-text="primero.">primero.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 2"><img class="art" src="img/art-stamp.png" alt="Una mano que sujeta un sello" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Elegir los casos que más valen<br><strong>por lo que cuestan.</strong></div>
+</div></section>
+
+<section data-chapter="Eficiencia y valor nuevo" class="slide steps" data-title="Tres niveles"><div class="inner">
+  <div class="kicker">Tres tipos de caso</div>
+  <div class="trio">
+    <div class="step"><small>Nivel 1</small><b>Más barato</b><span>Lo mismo, con menos horas.</span></div>
+    <div class="step"><small>Nivel 2</small><b>Mejor</b><span>Más alcance, más profundidad, más calidad. Revisar el 100 %, no una muestra.</span></div>
+    <div class="step good"><small>Nivel 3</small><b>Distinto</b><span>Servicios que antes no existían.</span></div>
+  </div>
+  <div class="sub step">Casi todo lo que se hace hoy está en el 1. <strong>Y cada tipo se mide distinto.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Ideas para IT" data-title="Ideas para IT"><div class="inner">
+  <div class="kicker">Cinco ideas de valor nuevo para IT</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>De reactivo a preventivo<small>La supervisión avisa antes del fallo y explica por qué</small></li>
+    <li class="step"><span class="n">02</span>Cada área, su informe<small>El mismo dato, contado para quien lo lee</small></li>
+    <li class="step"><span class="n">03</span>Un agente de primer nivel<small>Resuelve dudas de IT con vuestros procedimientos</small></li>
+    <li class="step"><span class="n">04</span>Un catálogo de agentes<small>IT publica agentes seguros que el negocio reutiliza</small></li>
+    <li class="step"><span class="n">05</span>Datos listos para agentes<small>Consultar un sistema sin abrir un ticket</small></li>
+  </ul>
+</div></section>
+
+<section class="slide negro steps" data-title="Un capataz, no una fábrica"><div class="inner">
+  <div class="statement">Lo que escasea no es generar código.<br><strong>Es alguien que mire lo que ya está en producción.</strong></div>
+  <div class="sub step">Un capataz de software: recorre logs, alertas y datos todo el día, <strong>aprende qué es normal y avisa de lo raro.</strong></div>
+</div></section>
+
+<section class="slide foto" data-title="Fábricas, 1900"><img src="img/line-shaft.jpg" alt="Una fábrica movida por correas desde un único eje en el techo">
+  <div class="cap"><small>Fábricas, 1900</small>Cambiaron el vapor por la electricidad y mantuvieron la misma fábrica.<br>La mejora tardó veinte años.</div>
+  <div class="credit">Fuente: Paul David, 1990 · Foto: HAER, Library of Congress</div>
+</section>
+
+<section class="slide negro steps" data-chapter="Gestión por excepción" data-title="Gestión por excepción"><div class="inner">
+  <div class="kicker">Gestión por excepción</div>
+  <div class="statement">La persona no revisa las 500.<br><strong>Revisa las <span class="crt-accent" data-text="12 raras." style="font-weight:700">12 raras.</span></strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Tres procesos" data-title="Tres procesos"><div class="inner">
+  <div class="kicker">Tres procesos que conocéis</div>
+  <div class="trio cases">
+    <div class="step"><small>Facturas y pedidos</small><b>Conciliar</b>
+      <span><i>Hoy</i>Una persona cruza cientos de facturas con sus pedidos, una a una.</span>
+      <span><i>Parche</i>Un Excel más listo.</span>
+      <span><i>Rediseño</i>La IA cruza factura, pedido y sede. Solo te enseña las que no cuadran.</span></div>
+    <div class="step"><small>Seguridad de activos</small><b>Auditar</b>
+      <span><i>Hoy</i>Un cuestionario por activo y semanas persiguiendo evidencias.</span>
+      <span><i>Parche</i>Recordatorios automáticos.</span>
+      <span><i>Rediseño</i>La IA rellena lo que ya se sabe, pregunta solo lo que cambió y revisa si la evidencia sirve.</span></div>
+    <div class="step"><small>Mantenimiento de aplicaciones</small><b>Analizar</b>
+      <span><i>Hoy</i>Se controla el gasto total del mantenimiento.</span>
+      <span><i>Parche</i>Un cuadro de mando más.</span>
+      <span><i>Rediseño</i>La IA lee todas las incidencias, agrupa las causas y señala qué aplicación conviene rehacer.</span></div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-title="Ya lo habéis hecho"><div class="inner">
+  <div class="kicker">Ya lo habéis hecho</div>
+  <div class="statement">La aplicación con más incidencias pasó a ser la que menos.<br><strong>No se arregló el ticket. Se rediseñó el flujo.</strong></div>
+  <div class="sub step">Con IA, ese análisis se puede hacer <strong>en todas las aplicaciones, cada mes.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Cómo se mide el beneficio"><div class="inner">
+  <div class="kicker">Cómo se mide el beneficio</div>
+  <div class="trio">
+    <div class="step"><small>Más barato</small><b>Horas</b><span>Horas al mes × coste por hora, menos el coste por caso</span></div>
+    <div class="step"><small>Mejor</small><b>Calidad</b><span>Errores evitados, cobertura del 100 %, tiempo de respuesta</span></div>
+    <div class="good step"><small>Distinto</small><b>Lo que permite</b><span>Qué decisión o servicio nuevo existe, y quién lo pide</span></div>
+  </div>
+  <div class="sub step">Lo primero es fácil de medir. <strong>Lo último suele valer más.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Lo que cuesta" data-title="Lo que cuesta"><div class="inner">
+  <div class="kicker">Lo que cuesta un caso</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">CONSTRUIR</span>Horas de diseño, conexiones, permisos y pruebas</li>
+    <li class="step"><span class="n">CONSUMO</span>Tokens, mensajes o licencias, por caso y a escala</li>
+    <li class="step"><span class="n">MANTENER</span>Fuentes al día, evals en cada cambio, un dueño que responde</li>
+    <li class="step"><span class="n">RIESGO</span>Qué pasa si se equivoca, y cuánto cuesta deshacerlo</li>
+  </ul>
+  <div class="sub step">El token suele ser <strong>lo más barato de la lista.</strong></div>
 </div></section>
 
 <section class="slide negro steps" data-title="Lo que se relee"><div class="inner">
@@ -575,16 +769,88 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   </ul>
 </div></section>
 
-<section class="slide steps" data-chapter="La escalera" data-title="La escalera"><div class="inner">
-  <div class="kicker">Cinco escalones</div>
-  <ul class="lista compact">
-    <li class="step"><span class="n">01</span>Pregunta suelta<small>Cada vez empiezas de cero</small></li>
-    <li class="step"><span class="n">02</span>Instrucción guardada<small>Tu mejor encargo, listo para reutilizar</small></li>
-    <li class="step"><span class="n">03</span>Agente con conocimiento<small>Tus documentos y tus criterios, siempre cargados</small></li>
-    <li class="step"><span class="n">04</span>Agente que trabaja solo<small>Con calendario y herramientas: “cada lunes a las 8…”</small></li>
-    <li class="step"><span class="n">05</span>Proceso rediseñado<small>La IA hace lo repetitivo. La persona, las excepciones</small></li>
-  </ul>
-  <div class="sub step">En IT, muchos ya estáis en el 3. <strong>El salto está en el 4 y el 5.</strong></div>
+<section class="slide steps" data-title="Un ejemplo calculado"><div class="inner">
+  <div class="kicker">Un ejemplo calculado · facturas del acuerdo marco</div>
+  <div class="trio">
+    <div class="step"><small>Hoy</small><b>50 h al mes</b><span>500 facturas × 6 minutos, una a una</span></div>
+    <div class="step"><small>Rediseñado</small><b>5 h + &lt; 10 €</b><span>El flujo cruza todas. La persona revisa las 15 raras y una muestra</span></div>
+    <div class="good step"><small>Resultado</small><b>45 h al mes</b><span>Y tres semanas de construcción, más dos horas al mes de mantenimiento</span></div>
+  </div>
+  <div class="sub step">La pregunta de verdad: <strong>¿en qué se usan esas 45 horas?</strong></div>
+  <div class="src">Cifras ilustrativas · consumo calculado a precio de API de un modelo de frontera</div>
+</div></section>
+
+<section class="slide steps" data-chapter="Cómo elegir" data-title="Cómo elegir"><div class="inner">
+  <div class="kicker">Cómo elegir</div>
+  <div class="statement">Una idea brillante <strong>sin dueño</strong> vale exactamente cero.</div>
+  <div class="mult">
+    <div><b>Valor</b><span>¿Ahorra o crea algo que importe?</span></div><i>×</i>
+    <div><b>Frecuencia</b><span>¿Cuántas veces pasa?</span></div><i>×</i>
+    <div><b>Facilidad</b><span>¿Se puede probar en un mes?</span></div><i>×</i>
+    <div><b>Dueño</b><span>¿Hay alguien con nombre?</span></div>
+  </div>
+  <div class="sub step">Puntuad de 0 a 5. Multiplicad. <strong>5 × 5 × 5 × 0 = <span class="crt-accent crt-rust" data-text="0">0</span></strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="La matriz" data-title="La matriz"><div class="inner">
+  <div class="kicker">Beneficio frente a coste</div>
+  <div class="matriz">
+    <div class="ax-y">Beneficio →</div>
+    <div class="q q-ya step"><b>Ya</b><span class="chip ef">Facturas</span><span class="chip mj">Revisar todas las incidencias</span></div>
+    <div class="q q-pr step"><b>Proyecto</b><span class="chip ef">Auditoría de activos</span><span class="chip vn">Capataz de producción</span></div>
+    <div class="q q-si step"><b>Si sobra tiempo</b><span class="chip ef">Correos del lunes</span><span class="chip vn">Informe por área</span></div>
+    <div class="q q-no step"><b>No</b><span class="chip ef">Rehacer el informe de Jira</span></div>
+    <div class="ax-x">Coste →</div>
+    <div class="leyenda"><span class="chip ef">Más barato</span><span class="chip mj">Mejor</span><span class="chip vn">Distinto</span></div>
+  </div>
+  <div class="sub step">Mirad los colores. <strong>Si todo es gris, solo estáis ahorrando.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 2 · Priorizar" data-title="Actividad 2 · Priorizar"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 2</div>
+    <div class="statement">Poned vuestros casos en la matriz y <strong>elegid uno.</strong></div>
+    <div class="boxes">
+      <div><b>Beneficio</b>Horas, calidad o lo que permite</div>
+      <div><b>Coste</b>Construir, consumo, mantener, riesgo</div>
+      <div><b>Puntuación</b>Valor × frecuencia × facilidad × dueño</div>
+      <div class="new"><b>El elegido</b>El que llevaréis a la ficha. En la sala, al menos uno distinto</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="20"></div>
+</div></section>
+
+<section class="slide steps" data-title="Puesta en común 2"><div class="inner">
+  <div class="act-tag">Actividad 2 · en voz alta</div>
+  <div class="statement">Vuestro caso elegido, <strong>y por qué ese y no otro.</strong></div>
+  <div class="sub">¿Hay al menos un caso de valor nuevo <strong>en la sala?</strong></div>
+</div></section>
+
+<section class="slide negro" data-title="Fin del bloque 2"><div class="inner">
+  <div class="gigante">La IA no elimina trabajo.<br><strong><span class="crt-accent" data-text="Lo mueve.">Lo mueve.</span></strong></div>
+</div></section>
+
+<section class="slide chapter" data-act="3" data-chapter="3 · De la demo a producción"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="3">3</span></div><div class="inner">
+  <div class="gigante">De la demo<br><strong><span class="crt-accent" data-text="a producción.">a producción.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 3"><img class="art" src="img/art-crate.png" alt="Una máquina nueva todavía medio dentro de su caja" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Qué cambia cuando una herramienta<br><strong>la usa toda la empresa.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Demo o herramienta corporativa" data-title="Demo o herramienta corporativa"><div class="inner">
+  <div class="kicker">Otro juego</div>
+  <table class="tabla vs">
+    <tr><th></th><th>Demo</th><th>Herramienta corporativa</th></tr>
+    <tr class="step"><td>Datos</td><td>Los míos, copiados</td><td>Fuentes con dueño, al día y con su etiqueta</td></tr>
+    <tr class="step"><td>Permisos</td><td>Los de quien la hizo</td><td>Por agente, los mínimos, separados lectura y escritura</td></tr>
+    <tr class="step"><td>Calidad</td><td>“A mí me funciona”</td><td>Evals en cada cambio de prompt, modelo o fuente</td></tr>
+    <tr class="step"><td>Coste</td><td>Gratis en mi prueba</td><td>Por caso, a escala, con tope</td></tr>
+    <tr class="step"><td>Fallos</td><td>Los veo yo</td><td>Registro, alertas y un botón para pararla</td></tr>
+    <tr class="step"><td>Dueño</td><td>Yo, mientras me acuerde</td><td>Alguien con nombre, y soporte</td></tr>
+  </table>
+  <div class="sub step">Una demo sale en una tarde. <strong>Una herramienta corporativa, en semanas.</strong></div>
 </div></section>
 
 <section class="slide steps" data-title="Lo difícil no es el modelo"><div class="inner">
@@ -609,56 +875,38 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="src">NVIDIA AVO, 2026 · LangChain, Terminal Bench 2.0</div>
 </div></section>
 
-<section class="slide steps" data-title="Hace falta un agente"><div class="inner">
-  <div class="kicker">¿Hace falta un agente?</div>
-  <ul class="lista compact">
-    <li class="step"><span class="n">01</span>Decide una persona en el momento<small>Copilot en Word, Excel, Outlook o Teams. No hay nada que construir</small></li>
-    <li class="step"><span class="n">02</span>Reglas fijas, siempre igual<small>Un flujo de Power Automate. No necesita razonar, necesita ejecutarse</small></li>
-    <li class="step"><span class="n">03</span>Pocas fuentes, un propósito<small>Agent Builder</small></li>
-    <li class="step"><span class="n">04</span>Varias fuentes, acciones y usuarios<small>Copilot Studio</small></li>
-    <li class="step"><span class="n">05</span>Integración profunda y evaluación en producción<small>Microsoft Foundry, con código. Terreno vuestro</small></li>
-  </ul>
-  <div class="sub step">No todo lo que se puede hacer con un agente <strong>debe hacerse con un agente.</strong></div>
-</div></section>
-
-<section class="slide negro steps" data-title="Tokens para lo sorprendente"><div class="inner">
-  <div class="statement">Gasta tokens solo en lo sorprendente.<br><strong>Lo predecible, al software de siempre.</strong></div>
-  <div class="sub step">Muchos proyectos fallan por lo contrario: <strong>pasarlo todo por el modelo.</strong></div>
-  <div class="src">Alex Komoroske, noviembre de 2026</div>
-</div></section>
-
-<section class="slide steps shift-practice no-answer" data-title="Cada lunes"><div class="inner">
-  <div class="practice-top"><div class="kicker">Escalón 4, en IT</div></div>
-  <div class="statement">Cada lunes, alguien cruza a mano<br><strong>tickets, alertas y cambios desplegados.</strong></div>
-  <div class="practice-reveal step"><b>Un agente programado</b><p>Cada lunes a las 8: incidencias que se repiten, qué cambio coincide con cada pico y qué aplicaciones empeoran. Solo lee, con una cuenta de servicio.</p><p class="practice-debate">¿Qué cruzáis a mano cada semana?</p></div>
-</div></section>
-
-<section class="slide steps" data-chapter="Lo que ya tenéis" data-title="Lo que ya tenéis"><div class="inner">
-  <div class="kicker">Lo que ya tenéis</div>
+<section class="slide steps" data-chapter="Context engineering" data-title="Context engineering"><div class="inner">
+  <div class="kicker">Context engineering · lo que la IA tiene delante</div>
   <ul class="lista compact labels">
-    <li class="step"><span class="n">COPILOT M365</span>Razona sobre correo, Teams y SharePoint<small>Con los permisos de cada usuario: lo que está mal compartido, aparece</small></li>
-    <li class="step"><span class="n">EXCEL</span>Copilot dentro de la hoja<small>Con selección de modelo</small></li>
-    <li class="step"><span class="n">AGENTES</span>Agent Builder y Copilot Studio<small>Del agente con documentos al agente con acciones</small></li>
-    <li class="step"><span class="n">FLUJOS</span>Power Automate<small>Lo determinista, fuera del modelo</small></li>
-    <li class="step"><span class="n">AI STUDIO</span>El portal de IA de ENGIE<small>Sobre Azure, con tienda de agentes de otros equipos</small></li>
+    <li class="step"><span class="n">INSTRUCCIONES</span>Quién es, qué reglas sigue, qué no debe hacer</li>
+    <li class="step"><span class="n">DOCUMENTOS</span>Los justos para esta tarea</li>
+    <li class="step"><span class="n">HISTORIAL</span>Todo lo dicho en la conversación</li>
+    <li class="step"><span class="n">HERRAMIENTAS</span>Correo, SharePoint, Jira, SAP…</li>
+    <li class="step"><span class="n">MEMORIA</span>Lo que recuerda de una vez para otra</li>
   </ul>
+  <div class="sub step">Ni poco ni todo. <strong>Lo justo para esta tarea.</strong></div>
 </div></section>
 
-<section class="slide negro" data-title="La etiqueta"><div class="inner">
-  <div class="statement">Antes de pegar un documento,<br><strong>mira su <span class="crt-accent" data-text="etiqueta." style="font-weight:700">etiqueta.</span></strong></div>
-  <div class="sub">Cada nivel de confidencialidad tiene sus herramientas.</div>
+<section class="slide negro steps" data-title="Context rot"><div class="inner">
+  <div class="statement">Más contexto<br><strong>no es mejor contexto.</strong></div>
+  <div class="sub step">La precisión cae a medida que crece la entrada, <strong>mucho antes de llenar la ventana.</strong></div>
+  <div class="src">Chroma, “Context Rot”, 2025 · 18 modelos · Liu et al., “Lost in the Middle”, 2023</div>
 </div></section>
 
-<section class="slide steps" data-title="Qué frena la IA"><div class="inner">
-  <div class="kicker">Lo que más frena la IA en las empresas</div>
-  <div class="bars">
-    <div class="row hot"><span>Demasiado resultado para revisar</span><div class="bar" style="--v:70"><b>49</b></div></div>
-    <div class="row"><span>La gente se resiste a usarla</span><div class="bar" style="--v:61"><b>43</b></div></div>
-    <div class="row"><span>Hace falta revisión experta</span><div class="bar" style="--v:60"><b>42</b></div></div>
-    <div class="row"><span>Falta de formación</span><div class="bar" style="--v:37"><b>26</b></div></div>
-    <div class="row cool step"><span>Regulación</span><div class="bar" style="--v:6"><b>4</b></div></div>
+<section class="slide steps" data-title="Tres formas de dar contexto"><div class="inner">
+  <div class="kicker">Tres formas de darle contexto a un agente</div>
+  <div class="trio">
+    <div class="step"><small>Ventana larga</small><b>Meterlo todo</b><span>Simple. Caro en cada llamada y se degrada con el tamaño</span></div>
+    <div class="step"><small>Recuperación (RAG)</small><b>Buscar lo relevante</b><span>Tan bueno como el índice, los metadatos y los permisos</span></div>
+    <div class="good step"><small>Herramientas (MCP)</small><b>Pedirlo cuando hace falta</b><span>El agente consulta el sistema. Requiere APIs y permisos por agente</span></div>
   </div>
-  <div class="src" style="display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1.1em"><img src="img/anthropic-wordmark.svg" alt="Anthropic" width="570" height="64" style="width:clamp(100px,10vw,154px);height:auto"><span>Menciones en 66 entrevistas, 58 empresas · noviembre de 2026</span></div>
+  <div class="sub step">Las tres dependen de lo mismo: <strong>datos limpios, con dueño y con permisos.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Un usuario nuevo"><div class="inner">
+  <div class="kicker">Un usuario nuevo</div>
+  <div class="statement">Vuestros sistemas tendrán un usuario nuevo:<br><strong>los agentes.</strong></div>
+  <div class="sub step">Lo que un agente no pueda consultar <strong>se quedará fuera.</strong></div>
 </div></section>
 
 <section class="slide steps" data-chapter="Comprobar sin revisarlo todo" data-title="Comprobar sin revisarlo todo"><div class="inner">
@@ -680,203 +928,56 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="src">Thomas Dullien (OpenAI), BlueHat Asia 2026</div>
 </div></section>
 
-<section class="slide steps" data-title="Quién gana más"><div class="inner">
-  <div class="kicker">5.179 agentes de soporte reciben un asistente de IA</div>
-  <div class="dos">
-    <div class="step"><div class="big-n">+34%</div><div class="big-l">más casos resueltos por hora entre los <strong>recién llegados</strong></div></div>
-    <div class="step"><div class="big-n" style="color:var(--grey)">≈0</div><div class="big-l">de mejora entre los <strong>más veteranos</strong></div></div>
-  </div>
-  <div class="sub step">La IA da a los nuevos lo que los veteranos tardaron años en aprender.<br><strong>¿Cómo incorporáis hoy a alguien nuevo?</strong></div>
-  <div class="src" style="display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1.1em"><img src="img/stanford-wordmark.svg" alt="Stanford" width="640" height="134" style="width:clamp(90px,9vw,140px);height:auto"><span>Brynjolfsson, Li y Raymond, 2023</span></div>
-</div></section>
-
-<section class="slide steps" data-title="Lo que no conviene delegar"><img class="art" src="img/art-ladder.png" alt="Una escalera con los peldaños de abajo rotos" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner">
-  <div class="kicker">Lo que no conviene delegar</div>
-  <div class="statement">El criterio no se enseña.<br>Se <strong>fabrica</strong> haciendo el trabajo.</div>
-  <div class="sub step">Si la IA lee todos los CV, ¿quién aprende a leerlos?<br><strong>Decide qué sigues haciendo tú, a propósito.</strong></div>
-</div></section>
-
-<section class="slide steps" data-chapter="Actividad 1 · Tareas repetidas" data-title="Actividad 1 · Tareas repetidas"><div class="inner exercise">
-  <div>
-    <div class="act-tag">Actividad 1</div>
-    <div class="statement">Escribe <strong>tres tareas</strong> que repites cada semana o cada mes.</div>
-    <div class="boxes">
-      <div><b>Tarea</b>Qué haces y con qué datos</div>
-      <div><b>Frecuencia</b>Día, semana, mes, trimestre</div>
-      <div><b>Tiempo</b>Horas al mes</div>
-      <div class="new"><b>Escalón</b>¿En cuál está hoy? ¿A cuál podría llegar?</div>
-    </div>
-  </div>
-  <div class="timer" data-minutes="15"></div>
-</div></section>
-
-<section class="slide steps" data-title="Puesta en común 1"><div class="inner">
-  <div class="act-tag">Actividad 1 · en voz alta</div>
-  <div class="statement">La tarea que <strong>más horas os come.</strong></div>
-  <div class="sub">¿Hasta qué escalón podría subir <strong>en un mes?</strong></div>
-</div></section>
-
-<section class="slide negro" data-title="Fin del bloque 1"><div class="inner">
-  <div class="statement">La IA no suele fallar por falta de inteligencia.<br><strong>Falla por falta de <span class="crt-accent" data-text="contexto." style="font-weight:700">contexto.</span></strong></div>
-</div></section>
-
-<section class="slide negro" data-chapter="Pausa" data-title="Pausa"><div class="inner">
-  <div class="gigante">Café.</div>
-</div></section>
-
-<!-- ============================ BLOQUE 2 ============================ -->
-
-<section class="slide chapter" data-act="2" data-chapter="2 · No parchees, rediseña"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="2">2</span></div><div class="inner">
-  <div class="gigante">No parchees.<br><strong><span class="crt-accent" data-text="Rediseña.">Rediseña.</span></strong></div>
-</div></section>
-
-<section class="slide foto" data-title="Fábricas, 1900"><img src="img/line-shaft.jpg" alt="Una fábrica movida por correas desde un único eje en el techo">
-  <div class="cap"><small>Fábricas, 1900</small>Cambiaron el vapor por la electricidad y mantuvieron la misma fábrica.<br>La mejora tardó veinte años.</div>
-  <div class="credit">Fuente: Paul David, 1990 · Foto: HAER, Library of Congress</div>
-</section>
-
-<section class="slide negro steps" data-title="Rehacer"><div class="inner">
-  <div class="statement" style="text-wrap:balance">Algunos procesos no se parchean.<br><strong>Se <span class="crt-accent" data-text="rehacen." style="font-weight:700">rehacen.</span></strong></div>
-  <div class="sub step">Si la IA hiciera este trabajo desde el principio, <strong>¿cómo sería el proceso?</strong></div>
-</div></section>
-
-<section class="slide" data-title="Objetivo · bloque 2"><img class="art" src="img/art-stamp.png" alt="Una mano que sujeta un sello" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
-  <div class="kicker">Objetivo</div>
-  <div class="statement">Elegir un proceso y dibujarlo <strong>como si empezara hoy.</strong></div>
-</div></section>
-
-<section class="slide negro steps" data-chapter="Gestión por excepción" data-title="Gestión por excepción"><div class="inner">
-  <div class="kicker">Gestión por excepción</div>
-  <div class="statement">La persona no revisa las 500.<br><strong>Revisa las <span class="crt-accent" data-text="12 raras." style="font-weight:700">12 raras.</span></strong></div>
-</div></section>
-
-<section class="slide steps" data-chapter="Tres procesos" data-title="Tres procesos"><div class="inner">
-  <div class="kicker">Tres procesos que conocéis</div>
-  <div class="trio cases">
-    <div class="step"><small>Facturas y pedidos</small><b>Conciliar</b>
-      <span><i>Hoy</i>Una persona cruza cientos de facturas con sus pedidos, una a una.</span>
-      <span><i>Parche</i>Un Excel más listo.</span>
-      <span><i>Rediseño</i>La IA cruza factura, pedido y sede. Solo te enseña las que no cuadran.</span></div>
-    <div class="step"><small>Seguridad de activos</small><b>Auditar</b>
-      <span><i>Hoy</i>Un cuestionario por activo y semanas persiguiendo evidencias.</span>
-      <span><i>Parche</i>Recordatorios automáticos.</span>
-      <span><i>Rediseño</i>La IA rellena lo que ya se sabe, pregunta solo lo que cambió y revisa si la evidencia sirve.</span></div>
-    <div class="step"><small>Mantenimiento de aplicaciones</small><b>Analizar</b>
-      <span><i>Hoy</i>Se controla el gasto total del mantenimiento.</span>
-      <span><i>Parche</i>Un cuadro de mando más.</span>
-      <span><i>Rediseño</i>La IA lee todas las incidencias, agrupa las causas y señala qué aplicación conviene rehacer.</span></div>
-  </div>
-</div></section>
-
-<section class="slide steps" data-title="Ya lo habéis hecho"><div class="inner">
-  <div class="kicker">Ya lo habéis hecho</div>
-  <div class="statement">La aplicación con más incidencias pasó a ser la que menos.<br><strong>No se arregló el ticket. Se rediseñó el flujo.</strong></div>
-  <div class="sub step">Con IA, ese análisis se puede hacer <strong>en todas las aplicaciones, cada mes.</strong></div>
-</div></section>
-
-<section class="slide steps shift-practice" data-title="Manos arriba · facturas"><div class="inner">
-  <div class="practice-top"><div class="kicker">Manos arriba</div></div>
-  <div class="statement">La IA concilia 500 facturas y acierta en el <strong>97 %.</strong><br>¿Qué hace la persona que las revisaba?</div>
-  <div class="practice-flow"><span>Las sigue revisando todas</span><span>Se fía y aprueba</span><span data-answer>Revisa las que no cuadran y una muestra al azar</span></div>
-  <div class="practice-reveal step"><b>Su trabajo cambia, no desaparece</b><p>Pasa de revisar facturas a vigilar el sistema y mantener sus reglas.</p><p class="practice-debate">¿Le habéis preguntado qué haría con ese tiempo?</p></div>
-</div></section>
-
-<section class="slide steps" data-title="Tres bufetes"><div class="inner">
-  <div class="kicker" style="display:flex;align-items:center;flex-wrap:wrap;gap:1.2em"><img src="img/anthropic-wordmark.svg" alt="Anthropic" width="570" height="64" style="width:clamp(120px,12vw,180px);height:auto"><span>Noviembre de 2026</span></div>
-  <div class="statement" style="font-size:clamp(26px,3.4vw,50px)">Tres bufetes. <strong>La misma IA.</strong></div>
-  <div class="trio">
-    <div class="step bad"><small>Bufete uno</small><b>Automatizó</b>
-      <span><i>La tarea</i>Archivar cartas. Cinco minutos cada una, a mano.</span>
-      <span><i>Qué hicieron</i>Un desarrollador, un mes. La IA nombra y archiva cada carta.</span>
-      <span><i>Resultado</i>Más rápido. Los puestos de archivo, en riesgo.</span></div>
-    <div class="step"><small>Bufete dos</small><b>Se atascó</b>
-      <span><i>La tarea</i>Dar a cada abogado “un segundo cerebro”.</span>
-      <span><i>Qué hicieron</i>Adopción desigual. Miedo por los datos de clientes. Falta de tiempo.</span>
-      <span><i>Resultado</i>Nadie perdió su puesto. Casi nada mejoró.</span></div>
-    <div class="step good"><small>Bufete tres</small><b>Reorganizó</b>
-      <span><i>La tarea</i>Primero, las horas. Después, los primeros borradores.</span>
-      <span><i>Qué hicieron</i>Los júnior revisan cada borrador con un sénior. <strong>IT construye la plataforma segura.</strong></span>
-      <span><i>Resultado</i>Nadie perdió su puesto. Los júnior aprenden a juzgar un borrador.</span></div>
-  </div>
-  <div class="src">Fuente: Anthropic, “Working with AI”, 2026</div>
-</div></section>
-
-<section class="slide steps" data-chapter="Actividad 2 · Un proceso desde cero" data-title="Actividad 2 · Un proceso desde cero"><div class="inner exercise">
-  <div>
-    <div class="act-tag">Actividad 2</div>
-    <div class="statement">Elegid <strong>un proceso.</strong> Dibujadlo como si la IA estuviera desde el principio.</div>
-    <div class="boxes">
-      <div><b>La IA lo hace</b>Sola, con revisión por muestreo</div>
-      <div><b>La IA propone · la persona decide</b>Borrador, ranking, alerta</div>
-      <div><b>Sigue siendo humano</b>Criterio, relación, firma</div>
-      <div class="new"><b>Trabajo nuevo</b>¿Qué aparece? ¿Quién lo hace?</div>
-    </div>
-  </div>
-  <div class="timer" data-minutes="25"></div>
-</div></section>
-
-<section class="slide steps" data-title="Puesta en común 2"><div class="inner">
-  <div class="act-tag">Actividad 2 · en voz alta</div>
-  <div class="statement">Enseñadnos la <strong>cuarta caja.</strong></div>
-  <div class="sub">¿Qué trabajo nuevo aparece? <strong>¿Quién lo hará?</strong></div>
-  <div class="statement step" style="margin-top:4vh">¿Se lo habéis dicho?</div>
-</div></section>
-
-<section class="slide negro" data-title="Fin del bloque 2"><div class="inner">
-  <div class="gigante">La IA no elimina trabajo.<br><strong><span class="crt-accent" data-text="Lo mueve.">Lo mueve.</span></strong></div>
-</div></section>
-
-<!-- ============================ BLOQUE 3 ============================ -->
-
-<section class="slide chapter" data-act="3" data-chapter="3 · Crea valor nuevo"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="3">3</span></div><div class="inner">
-  <div class="gigante">Crea<br><strong><span class="crt-accent" data-text="valor nuevo.">valor nuevo.</span></strong></div>
-</div></section>
-
-<section class="slide" data-title="Objetivo · bloque 3"><img class="art" src="img/art-crate.png" alt="Una máquina nueva todavía medio dentro de su caja" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
-  <div class="kicker">Objetivo</div>
-  <div class="statement">Hasta ahora, hacer lo mismo con menos.<br>Ahora, <strong>lo que hoy no hacéis porque no da tiempo.</strong></div>
-</div></section>
-
-<section class="slide steps" data-title="Tres niveles"><div class="inner">
-  <div class="kicker">Tres niveles de valor</div>
-  <div class="trio">
-    <div class="step"><small>Nivel 1</small><b>Más barato</b><span>Lo mismo, con menos horas.</span></div>
-    <div class="step"><small>Nivel 2</small><b>Mejor</b><span>Más alcance, más profundidad, más calidad. Revisar el 100 %, no una muestra.</span></div>
-    <div class="step good"><small>Nivel 3</small><b>Distinto</b><span>Servicios que antes no existían.</span></div>
-  </div>
-  <div class="sub step">Casi todo lo que se hace hoy con IA está en el nivel 1.</div>
-</div></section>
-
-<section class="slide negro steps" data-title="Analizar todo"><div class="inner">
-  <div class="statement">Cuando analizar cuesta casi cero,<br><strong>se puede analizar <span class="crt-accent" data-text="todo." style="font-weight:700">todo.</span></strong></div>
-  <div class="sub step">Todas las incidencias. Todas las facturas. Todas las alertas. <strong>Cada mes.</strong></div>
-</div></section>
-
-<section class="slide negro steps" data-title="Un capataz, no una fábrica"><div class="inner">
-  <div class="statement">Lo que escasea no es generar código.<br><strong>Es alguien que mire lo que ya está en producción.</strong></div>
-  <div class="sub step">Un capataz de software: recorre logs, alertas y datos todo el día, <strong>aprende qué es normal y avisa de lo raro.</strong></div>
-</div></section>
-
-<section class="slide steps" data-chapter="Ideas para IT" data-title="Ideas para IT"><div class="inner">
-  <div class="kicker">Cinco ideas de valor nuevo para IT</div>
-  <ul class="lista compact">
-    <li class="step"><span class="n">01</span>De reactivo a preventivo<small>La supervisión avisa antes del fallo y explica por qué</small></li>
-    <li class="step"><span class="n">02</span>Cada área, su informe<small>El mismo dato, contado para quien lo lee</small></li>
-    <li class="step"><span class="n">03</span>Un agente de primer nivel<small>Resuelve dudas de IT con vuestros procedimientos</small></li>
-    <li class="step"><span class="n">04</span>Un catálogo de agentes<small>IT publica agentes seguros que el negocio reutiliza</small></li>
-    <li class="step"><span class="n">05</span>Datos listos para agentes<small>Consultar un sistema sin abrir un ticket</small></li>
+<section class="slide steps" data-title="Cuatro números por agente"><div class="inner">
+  <div class="kicker">Cuatro números por agente</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">LLAMADAS</span>Cuántas veces llama al modelo un caso típico. Simple: tres o menos</li>
+    <li class="step"><span class="n">REINTENTOS</span>Cuántas veces duda, repite o abandona. Menos del 10 %</li>
+    <li class="step"><span class="n">TIEMPO</span>De la pregunta a la respuesta útil</li>
+    <li class="step"><span class="n">COSTE POR CASO</span>Frente a lo que cuesta hacerlo a mano</li>
   </ul>
+  <div class="sub step">Uno caro que ahorra horas compensa. <strong>Uno barato que nadie usa, no.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Agentes que actúan" data-title="Más rápido que el control"><div class="inner">
+  <div class="kicker">Agentes en las empresas</div>
+  <div class="dos">
+    <div class="step"><div class="big-n">86%</div><div class="big-l">tiene al menos un agente funcionando</div></div>
+    <div class="step"><div class="big-n rust">17,5%</div><div class="big-l">puede pararlo solo si se porta mal</div></div>
+  </div>
+  <div class="sub step">Desplegar un agente es fácil. <strong>Pararlo, no tanto.</strong></div>
+  <div class="src">Fuente: Salt Security, octubre de 2026 · más de 380 responsables</div>
+</div></section>
+
+<section class="slide steps" data-title="Dos de tres"><div class="inner">
+  <div class="kicker">La regla de dos de tres</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">A · LEE DE FUERA</span>Correos externos, webs, documentos de terceros</li>
+    <li class="step"><span class="n">B · DATOS SENSIBLES</span>Contratos, datos personales, sistemas internos</li>
+    <li class="step"><span class="n">C · ACTÚA</span>Escribe, envía, publica o borra</li>
+  </ul>
+  <div class="sub step">Como máximo dos a la vez. <strong>Si hacen falta las tres, una persona en medio.</strong></div>
+  <div class="src">Propuesta del equipo de seguridad de IA de Meta · octubre de 2025</div>
+</div></section>
+
+<section class="slide negro steps" data-title="Guardarraíles y harness"><div class="inner">
+  <div class="statement">Guardarraíles: lo que le <strong>pides.</strong><br>Harness: lo que le <strong>impides.</strong></div>
+  <div class="sub step">“El prompt le dice que no” no es un control. <strong>Lo que no puede hacer, no lo hace.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Con qué identidad"><div class="inner">
+  <div class="kicker">¿En nombre de quién actúa el agente?</div>
+  <div class="trio">
+    <div class="step"><small>Del usuario</small><b>Como tú</b><span>Lee y escribe lo que puede esa persona. Casi siempre</span></div>
+    <div class="step"><small>Cuenta de servicio</small><b>Igual para todos</b><span>Para agentes sin nadie delante: “cada lunes a las 8”</span></div>
+    <div class="good step"><small>Mixta</small><b>Lee como tú</b><span>Y escribe con su propia cuenta, tras tu confirmación</span></div>
+  </div>
+  <div class="sub step">Es una decisión de IT. <strong>Antes de publicar, no después.</strong></div>
 </div></section>
 
 <section class="slide negro steps" data-title="Cada empleado, su informática"><div class="inner">
   <div class="statement">Cada negocio quiere su propia informática.<br><strong>Con IA, cada empleado puede construir la suya.</strong></div>
   <div class="sub step">El valor de IT pasa a ser <strong>la plataforma, los datos y las reglas.</strong></div>
-</div></section>
-
-<section class="slide steps" data-title="Un usuario nuevo"><div class="inner">
-  <div class="kicker">Un usuario nuevo</div>
-  <div class="statement">Vuestros sistemas tendrán un usuario nuevo:<br><strong>los agentes.</strong></div>
-  <div class="sub step">Lo que un agente no pueda consultar <strong>se quedará fuera.</strong></div>
 </div></section>
 
 <section class="slide steps" data-chapter="IA en la sombra" data-title="IA en la sombra"><div class="inner">
@@ -922,105 +1023,54 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="sub step">La gobernanza no frena la adopción. <strong>La hace posible.</strong></div>
 </div></section>
 
-<section class="slide steps" data-chapter="Agentes que actúan" data-title="Más rápido que el control"><div class="inner">
-  <div class="kicker">Agentes en las empresas</div>
-  <div class="dos">
-    <div class="step"><div class="big-n">86%</div><div class="big-l">tiene al menos un agente funcionando</div></div>
-    <div class="step"><div class="big-n rust">17,5%</div><div class="big-l">puede pararlo solo si se porta mal</div></div>
+<section class="slide steps" data-chapter="Actividad 3 · Ficha de solución" data-title="La ficha de solución"><div class="inner">
+  <div class="kicker">La ficha de solución</div>
+  <div class="ficha">
+    <div><i>01</i><b>Problema</b>Qué pasa hoy y a quién</div>
+    <div><i>02</i><b>Tipo</b>Más barato, mejor o distinto</div>
+    <div><i>03</i><b>Herramienta</b>Cuál, y por qué no otra</div>
+    <div><i>04</i><b>Datos</b>Fuentes, dueño y etiqueta</div>
+    <div><i>05</i><b>Modelo o software</b>Qué es sorprendente y qué es predecible</div>
+    <div><i>06</i><b>Acciones</b>Qué lee y qué escribe</div>
+    <div><i>07</i><b>Identidad</b>En nombre de quién actúa</div>
+    <div><i>08</i><b>Dos de tres</b>Si tiene las tres, dónde está la persona</div>
+    <div><i>09</i><b>Coste y beneficio</b>Por caso, al mes, frente a hoy</div>
+    <div><i>10</i><b>Evaluación</b>Cómo sabéis que funciona, y qué medís</div>
+    <div><i>11</i><b>Parada</b>Quién la para, y en cuánto tiempo</div>
+    <div class="new"><i>12</i><b>Dueño y primer paso</b>Quién, y qué hace en 30 días</div>
   </div>
-  <div class="sub step">Desplegar un agente es fácil. <strong>Pararlo, no tanto.</strong></div>
-  <div class="src">Fuente: Salt Security, octubre de 2026 · más de 380 responsables</div>
 </div></section>
 
-<section class="slide steps" data-title="Dos de tres"><div class="inner">
-  <div class="kicker">La regla de dos de tres</div>
-  <ul class="lista compact labels">
-    <li class="step"><span class="n">A · LEE DE FUERA</span>Correos externos, webs, documentos de terceros</li>
-    <li class="step"><span class="n">B · DATOS SENSIBLES</span>Contratos, datos personales, sistemas internos</li>
-    <li class="step"><span class="n">C · ACTÚA</span>Escribe, envía, publica o borra</li>
-  </ul>
-  <div class="sub step">Como máximo dos a la vez. <strong>Si hacen falta las tres, una persona en medio.</strong></div>
-  <div class="src">Propuesta del equipo de seguridad de IA de Meta · octubre de 2025</div>
-</div></section>
-
-<section class="slide negro steps" data-title="Guardarraíles y harness"><div class="inner">
-  <div class="statement">Guardarraíles: lo que le <strong>pides.</strong><br>Harness: lo que le <strong>impides.</strong></div>
-  <div class="sub step">“El prompt le dice que no” no es un control. <strong>Lo que no puede hacer, no lo hace.</strong></div>
-</div></section>
-
-<section class="slide steps" data-title="Con qué identidad"><div class="inner">
-  <div class="kicker">¿En nombre de quién actúa el agente?</div>
-  <div class="trio">
-    <div class="step"><small>Del usuario</small><b>Como tú</b><span>Lee y escribe lo que puede esa persona. Casi siempre</span></div>
-    <div class="step"><small>Cuenta de servicio</small><b>Igual para todos</b><span>Para agentes sin nadie delante: “cada lunes a las 8”</span></div>
-    <div class="good step"><small>Mixta</small><b>Lee como tú</b><span>Y escribe con su propia cuenta, tras tu confirmación</span></div>
-  </div>
-  <div class="sub step">Es una decisión de IT. <strong>Antes de publicar, no después.</strong></div>
-</div></section>
-
-<section class="slide steps" data-title="Qué contar"><div class="inner">
-  <div class="kicker">Cómo se mide</div>
-  <div class="statement">Hoy contáis <strong>horas ahorradas.</strong><br>Contad también <strong>lo que antes no se hacía.</strong></div>
-  <ul class="lista compact labels" style="margin-top:3.5vh">
-    <li class="step"><span class="n">HORAS</span>Tiempo liberado, medido en trabajo real</li>
-    <li class="step"><span class="n">USO</span>Personas que lo usan cada semana</li>
-    <li class="step"><span class="n">CALIDAD</span>Errores evitados, cobertura del 100 %</li>
-    <li class="step"><span class="n">NUEVO</span>Servicios que antes no existían</li>
-  </ul>
-</div></section>
-
-<section class="slide steps" data-title="Cuatro números por agente"><div class="inner">
-  <div class="kicker">Cuatro números por agente</div>
-  <ul class="lista compact labels">
-    <li class="step"><span class="n">LLAMADAS</span>Cuántas veces llama al modelo un caso típico. Simple: tres o menos</li>
-    <li class="step"><span class="n">REINTENTOS</span>Cuántas veces duda, repite o abandona. Menos del 10 %</li>
-    <li class="step"><span class="n">TIEMPO</span>De la pregunta a la respuesta útil</li>
-    <li class="step"><span class="n">COSTE POR CASO</span>Frente a lo que cuesta hacerlo a mano</li>
-  </ul>
-  <div class="sub step">Uno caro que ahorra horas compensa. <strong>Uno barato que nadie usa, no.</strong></div>
-</div></section>
-
-<section class="slide steps" data-chapter="Cómo elegir" data-title="Cómo elegir"><div class="inner">
-  <div class="kicker">Cómo elegir</div>
-  <div class="statement">Una idea brillante <strong>sin dueño</strong> vale exactamente cero.</div>
-  <div class="mult">
-    <div><b>Valor</b><span>¿Ahorra o crea algo que importe?</span></div><i>×</i>
-    <div><b>Frecuencia</b><span>¿Cuántas veces pasa?</span></div><i>×</i>
-    <div><b>Facilidad</b><span>¿Se puede probar en un mes?</span></div><i>×</i>
-    <div><b>Dueño</b><span>¿Hay alguien con nombre?</span></div>
-  </div>
-  <div class="sub step">Puntuad de 0 a 5. Multiplicad. <strong>5 × 5 × 5 × 0 = <span class="crt-accent crt-rust" data-text="0">0</span></strong></div>
-</div></section>
-
-<section class="slide steps" data-chapter="Actividad 3 · Vuestra cartera" data-title="Actividad 3 · Vuestra cartera"><div class="inner exercise">
+<section class="slide steps" data-title="Actividad 3 · La ficha"><div class="inner exercise">
   <div>
     <div class="act-tag">Actividad 3</div>
-    <div class="statement">Vuestra cartera: <strong>un caso de eficiencia y uno de valor nuevo.</strong></div>
+    <div class="statement">La ficha de <strong>vuestro caso elegido.</strong></div>
     <div class="boxes">
-      <div><b>Eficiencia</b>Del mapa de la actividad 1</div>
-      <div><b>Valor nuevo</b>Algo que hoy no hacéis</div>
-      <div><b>Puntuación</b>Valor × frecuencia × facilidad × dueño</div>
-      <div class="new"><b>Primer paso</b>Qué haréis en 30 días, y quién</div>
+      <div><b>Primero</b>Problema, tipo y herramienta</div>
+      <div><b>Después</b>Datos, acciones, identidad y riesgo</div>
+      <div><b>Los números</b>Coste, beneficio y cómo se evalúa</div>
+      <div class="new"><b>Sin esto, no sale</b>Quién la para, quién es el dueño, primer paso</div>
     </div>
   </div>
-  <div class="timer" data-minutes="20"></div>
+  <div class="timer" data-minutes="25"></div>
 </div></section>
 
 <section class="slide" data-title="Puesta en común 3"><div class="inner">
   <div class="act-tag">Actividad 3 · dos minutos por grupo</div>
   <ul class="lista">
-    <li><span class="n">01</span>El caso, en una frase</li>
-    <li><span class="n">02</span>A quién le cambia el trabajo</li>
-    <li><span class="n">03</span>La puntuación, y el punto más débil</li>
-    <li><span class="n">04</span>El primer paso en 30 días, con nombre</li>
+    <li><span class="n">01</span>El caso y su tipo, en una frase</li>
+    <li><span class="n">02</span>La herramienta, y por qué no otra</li>
+    <li><span class="n">03</span>Qué lee, qué escribe y en nombre de quién</li>
+    <li><span class="n">04</span>Coste por caso frente a beneficio</li>
+    <li><span class="n">05</span>El primer paso en 30 días, con nombre</li>
   </ul>
-  <div class="sub">Si no podéis rellenar una línea, <strong>ese es vuestro siguiente paso.</strong></div>
+  <div class="sub">La casilla que no sabéis rellenar <strong>es vuestro siguiente paso.</strong></div>
 </div></section>
 
 <section class="slide steps" data-chapter="Después de hoy" data-title="Después de hoy"><div class="inner">
   <div class="kicker">Después de hoy</div>
   <ul class="lista">
-    <li class="step"><span class="n">01</span>Recogemos todos los casos</li>
+    <li class="step"><span class="n">01</span>Recogemos las fichas y los candidatos</li>
     <li class="step"><span class="n">02</span>Los priorizamos con la dirección</li>
     <li class="step"><span class="n">03</span>Arrancamos los tres primeros, con dueño</li>
   </ul>
