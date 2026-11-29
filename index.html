@@ -555,6 +555,20 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 .pasos li.bad { border-color:var(--rust); } .pasos li.bad b { color:var(--rust); }
 .pasos li.good { border-color:#0079C8; background:#E1F2FC; } .pasos li.good b { color:#0079C8; }
 @media (max-width:760px) { .cards.four, .inj { grid-template-columns:1fr; } }
+
+.stack .seg:not(.on) { background:#C9D3DD !important; color:transparent !important; }
+.stack .seg:not(.on) em { color:transparent !important; }
+.stack .seg { transition:background .5s, color .5s; opacity:1 !important; transform:none !important; }
+.anat .stack-l .q { visibility:hidden; }
+.anat:has(.a5.on) .stack-l .q { visibility:visible; }
+.stack .b2 { white-space:nowrap; }
+
+.cards.ico > div { display:grid; grid-template-columns:7.5vw 1fr; grid-template-rows:auto auto 1fr; column-gap:1.4vw; border-top:1px solid var(--line); padding:0 1.4vw 1.8vh 0; }
+.cards.ico > div > small { grid-column:2; padding-top:2vh; }
+.cards.ico > div > b, .cards.ico > div > span { grid-column:2; }
+.cards.ico .ic { grid-column:1; grid-row:1 / 4; background:var(--ink); display:grid; place-items:center; }
+.cards.ico .ic svg { width:62%; height:auto; }
+@media (max-width:760px) { .cards.ico > div { grid-template-columns:4em 1fr; } }
 </style>
 </head>
 <body>
@@ -854,14 +868,14 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
   <div class="kicker">Anatomía de una llamada · lo que se paga cada vez</div>
   <div class="anat">
     <div class="stack">
-      <span style="flex:3" class="a1">Instrucciones<em>3.000</em></span>
-      <span style="flex:5" class="a2">Herramientas<em>5.000</em></span>
-      <span style="flex:20" class="a3">Historial<em>20.000</em></span>
-      <span style="flex:20" class="a4">Documentos<em>20.000</em></span>
-      <span style="flex:.9" class="a5"></span>
+      <span style="flex:.9;order:5" class="seg a5 step"></span>
+      <span style="flex:3;order:1" class="seg a1 step">Instrucciones<em>3.000</em></span>
+      <span style="flex:5;order:2" class="seg a2 step">Herramientas<em>5.000</em></span>
+      <span style="flex:20;order:3" class="seg a3 step">Historial<em>20.000</em></span>
+      <span style="flex:20;order:4" class="seg a4 step">Documentos<em>20.000</em></span>
     </div>
     <div class="stack-l"><span>Entrada · 48.200 tokens</span><span class="q">La pregunta · 200</span></div>
-    <div class="stack out"><span style="flex:4" class="b1">Razonamiento<em>4.000</em></span><span style="flex:1.5" class="b2">Respuesta<em>1.500</em></span><span style="flex:42.7" class="b0"></span></div>
+    <div class="stack out"><span style="flex:1.5;order:2" class="seg b2 step">Respuesta<em>1.500</em></span><span style="flex:4;order:1" class="seg b1 step">Razonamiento<em>4.000</em></span><span style="flex:42.7;order:3" class="b0"></span></div>
     <div class="stack-l"><span>Salida · 5.500 tokens, a 5 veces el precio de la entrada</span></div>
   </div>
   <div class="sub step">La pregunta es el 0,4 % de lo que pagas. <strong>Lo demás es diseño.</strong></div>
@@ -904,11 +918,11 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 
 <section class="slide steps" data-title="Cuatro fugas de tokens"><div class="inner">
   <div class="kicker">Por qué un sistema multiagente gasta tanto</div>
-  <div class="cards two">
-    <div class="step"><small>Fuga 1</small><b>Descomposición</b><span>El orquestador escribe una consulta para cada subagente. Cada llamada paga su contexto completo.</span></div>
-    <div class="step"><small>Fuga 2</small><b>Recontextualización</b><span>Cada subagente recibe el problema y todo lo dicho antes. El último paga por todo.</span></div>
-    <div class="step"><small>Fuga 3</small><b>Agregación</b><span>El orquestador lee cada respuesta y la sintetiza. Respuestas largas, síntesis cara.</span></div>
-    <div class="step"><small>Fuga 4</small><b>Reintentos</b><span>Cuando un agente falla o duda, se reintenta. Cada reintento paga ese tramo otra vez.</span></div>
+  <div class="cards two ico">
+    <div class="step"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#00AAFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><circle cx="12" cy="38" r="4"/><circle cx="36" cy="38" r="4"/><path d="M24 14v8M24 22l-10 12M24 22l10 12"/></svg></i><small>Fuga 1</small><b>Descomposición</b><span>El orquestador escribe una consulta para cada subagente. Cada llamada paga su contexto completo.</span></div>
+    <div class="step"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#00AAFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8 6 17l18 9 18-9z"/><path d="m6 25 18 9 18-9"/><path d="m6 33 18 9 18-9"/></svg></i><small>Fuga 2</small><b>Recontextualización</b><span>Cada subagente recibe el problema y todo lo dicho antes. El último paga por todo.</span></div>
+    <div class="step"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#00AAFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h36L28 26v12l-8 4V26z"/></svg></i><small>Fuga 3</small><b>Agregación</b><span>El orquestador lee cada respuesta y la sintetiza. Respuestas largas, síntesis cara.</span></div>
+    <div class="step"><i class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#00AAFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 8v8h-8"/></svg></i><small>Fuga 4</small><b>Reintentos</b><span>Cuando un agente falla o duda, se reintenta. Cada reintento paga ese tramo otra vez.</span></div>
   </div>
 </div></section>
 
