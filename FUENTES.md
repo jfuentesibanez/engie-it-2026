@@ -10,3 +10,7 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - **Gráfica METR:** horizonte de tarea al 50 %, actualización del 20/11/2026. 40 h en noviembre de 2026; 200 h en julio de 2027 por extrapolación. Algunas cifras intermedias (GPT-4, Opus 4.5) citadas de memoria. https://metr.org/blog/2026-11-20-q4-2026-capability-update/
 - **Ilustraciones** (`art-*.png`): generadas con IA para el deck de CDP.
 - **Datos internos de ENGIE** (procesos, aplicación rediseñada, herramientas): de la tutoría con dirección de IT. No llevan cifras en pantalla.
+
+## Context engineering y tokens
+- **Precios por millón de tokens** (API de Anthropic, noviembre de 2026): Claude Fable 5.2 8 $ / 40 $; Claude Opus 5.5 4 $ / 20 $ (lectura de caché 0,20 $); Claude Sonnet 5.5 2 $ / 10 $; Claude Haiku 5.5 0,10 $ / 0,50 $ (entrada / salida). En la slide se redondea dólares ≈ euros.
+- **Ejemplos de coste:** cálculo propio con esos precios (ver guion). Supuestos: 1 página ≈ 600 tokens; un agente de una hora ≈ 3 M tokens de entrada y 60.000 de salida.
