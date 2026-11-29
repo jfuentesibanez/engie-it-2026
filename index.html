@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De apagar fuegos a crear valor · ENGIE IT</title>
+<style>
+:root {
+  --paper:#F6F7F8; --ink:#0B2341; --brass:#0079C8; --rust:#D0202E;
+  --grey:#6E7B87; --line:#D9DFE5; --paper-2:#ECEFF2; --ink-2:#1A3358;
+  --sans:"Optima","Gill Sans","Gill Sans MT","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body { font-family:var(--sans); background:var(--paper); color:var(--ink); overflow:hidden; cursor:pointer; user-select:none; transition:background .25s; }
+body.dark-slide { background:var(--ink); }
+.slide { position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:7vh 7vw; }
+.slide.on { display:flex; animation:entra .35s ease; }
+@keyframes entra { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.inner { max-width:1360px; width:100%; }
+
+/* type */
+.kicker { font-size:clamp(13px,1.3vw,19px); letter-spacing:.18em; text-transform:uppercase; color:var(--brass); margin-bottom:3vh; font-weight:700; }
+.gigante { font-size:clamp(40px,7vw,100px); line-height:1.06; letter-spacing:-.015em; font-weight:600; }
+.statement { font-size:clamp(30px,4.3vw,66px); line-height:1.24; letter-spacing:-.008em; font-weight:500; }
+.gigante strong, .statement strong { color:var(--brass); font-weight:inherit; }
+.gigante em, .statement em { font-style:italic; }
+.sub { font-size:clamp(18px,2.2vw,30px); color:var(--grey); margin-top:4vh; line-height:1.45; max-width:1150px; }
+.sub strong { color:var(--ink); font-weight:600; }
+.src { font-size:clamp(12px,1.05vw,15px); color:var(--grey); margin-top:3.5vh; letter-spacing:.02em; }
+.num { color:var(--brass); font-size:clamp(14px,1.3vw,17px); letter-spacing:.14em; margin-bottom:2vh; font-weight:700; }
+.it { font-style:italic; color:var(--grey); }
+.rust { color:var(--rust) !important; }
+
+/* dark slides */
+.negro, .chapter, .cover-dark { color:var(--paper); }
+.negro .sub, .chapter .sub { color:#AEB8C2; }
+.negro .sub strong, .chapter .sub strong { color:var(--paper); }
+.negro .gigante, .negro .statement { text-align:center; }
+.negro .inner { text-align:center; }
+.negro .gigante strong, .negro .statement strong, .negro .quote strong, .chapter .gigante strong { color:#00AAFF; }
+.negro .statement { font-size:clamp(36px,5.4vw,88px); line-height:1.16; }
+.negro .quote { font-size:clamp(30px,4.2vw,64px); }
+.split .statement, .split .quote { font-size:clamp(24px,3vw,44px) !important; }
+.negro .sub { margin-left:auto; margin-right:auto; }
+.chapter .kicker { color:var(--brass); }
+
+/* lists */
+.lista { list-style:none; margin-top:2vh; }
+.lista li { font-size:clamp(22px,2.9vw,40px); line-height:1.3; padding:1.5vh 0; border-top:1px solid var(--line); display:grid; grid-template-columns:3em 1fr; gap:1em; align-items:baseline; }
+.lista li:last-child { border-bottom:1px solid var(--line); }
+.lista .n { color:var(--brass); font-size:.6em; letter-spacing:.12em; font-weight:700; }
+.lista.compact li { font-size:clamp(19px,2.35vw,32px); padding:1.1vh 0; }
+.lista li small { display:block; grid-column:2; font-size:.62em; color:var(--grey); margin-top:-.6em; }
+.negro .lista li { border-color:#4A5866; }
+.lista.answers li { grid-template-columns:3em 1.15fr 1fr; font-size:clamp(18px,2.1vw,29px); }
+.lista.answers .ans { grid-column:3; grid-row:1 / span 2; align-self:center; font-size:.82em; font-weight:600; color:var(--brass); line-height:1.25; padding-left:1.2em; border-left:3px solid var(--brass); }
+
+.step { opacity:0; transform:translateY(14px); transition:opacity .35s ease, transform .35s ease; }
+.step.on { opacity:1; transform:none; }
+
+/* clippings: text "newspaper" cards */
+.clips { display:grid; grid-template-columns:repeat(3,1fr); gap:2.2vw; margin-top:3vh; }
+.clips.two { grid-template-columns:repeat(2,1fr); }
+.clip { background:#fff; border:1px solid var(--line); padding:2.4vh 1.6vw 2vh; box-shadow:5px 7px 0 rgba(27,27,27,.10); }
+.clip:nth-child(1) { transform:rotate(-1.2deg); } .clip:nth-child(2) { transform:rotate(.9deg); } .clip:nth-child(3) { transform:rotate(-.6deg); }
+.clip .where { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--rust); font-weight:700; }
+.clip .hed { font-family:Georgia,"Times New Roman",serif; font-size:clamp(20px,2.2vw,32px); line-height:1.2; margin:1.2vh 0; font-weight:700; }
+.clip .dek { font-size:clamp(15px,1.4vw,20px); color:#555; line-height:1.45; }
+.clip .from { font-size:11px; color:var(--grey); margin-top:1.4vh; letter-spacing:.06em; }
+.tweet { background:#fff; border:1px solid var(--line); border-radius:20px; padding:3vh 2.5vw; width:min(1100px,82vw); margin:0 auto; box-shadow:0 14px 44px rgba(46,59,72,.13); }
+.tweet img { display:block; width:100%; height:auto; }
+
+/* two columns, compare */
+.dos { display:grid; grid-template-columns:1fr 1fr; gap:5vw; align-items:start; margin-top:3vh; }
+.big-n { font-size:clamp(54px,8vw,120px); font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--brass); }
+.big-n.rust { color:var(--rust); }
+.big-l { font-size:clamp(18px,2vw,28px); color:var(--ink); margin-top:1.4vh; line-height:1.4; }
+
+/* quote */
+.quote { font-size:clamp(28px,3.8vw,56px); line-height:1.3; font-style:italic; }
+.quote .it-orig { display:block; font-size:.6em; color:var(--grey); margin-top:2.5vh; font-style:normal; }
+.quote .who { display:block; font-style:normal; font-size:.45em; color:var(--grey); margin-top:2.5vh; letter-spacing:.06em; }
+.negro .quote .who, .negro .quote .it-orig { color:#AEB8C2; }
+
+/* hands-up discussions */
+.practice-top .kicker { color:var(--rust); }
+.practice-scenario { font-size:clamp(15px,1.6vw,20px); color:var(--grey); margin-top:3vh; line-height:1.5; max-width:950px; }
+.practice-scenario b { color:var(--ink); text-transform:uppercase; letter-spacing:.12em; font-size:.75em; margin-right:.8em; }
+.practice-flow { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2vw; margin-top:3.5vh; counter-reset:opt; }
+.practice-flow span { border:1.5px solid var(--line); background:#fff; padding:2.2vh 1.3vw; font-size:clamp(17px,1.9vw,26px); line-height:1.35; counter-increment:opt; transition:all .35s; }
+.practice-flow span::before { content:counter(opt, upper-alpha); display:block; color:var(--brass); font-weight:700; font-size:.75em; letter-spacing:.14em; margin-bottom:.8vh; }
+.shift-practice:has(.practice-reveal.on) .practice-flow span[data-answer] { border-color:var(--brass); background:#E1F2FC; }
+.shift-practice:has(.practice-reveal.on) .practice-flow span:not([data-answer]) { opacity:.4; }
+.shift-practice.no-answer:has(.practice-reveal.on) .practice-flow span { opacity:1; }
+.practice-reveal { margin-top:3vh; border-left:3px solid var(--brass); padding-left:1.4vw; }
+.practice-reveal b { font-size:clamp(12px,1vw,14px); letter-spacing:.14em; text-transform:uppercase; color:var(--brass); }
+.practice-reveal p { font-size:clamp(18px,2.1vw,28px); line-height:1.45; margin-top:.6vh; }
+.practice-reveal .practice-debate { color:var(--rust); font-style:italic; }
+
+/* exercises */
+.exercise { display:grid; grid-template-columns:1.35fr 1fr; gap:4vw; align-items:center; }
+.timer { border:2px solid var(--ink); padding:3vh 2vw; text-align:center; background:#fff; }
+.timer .t-clock { display:block; font-size:clamp(64px,9vw,140px); font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; }
+.timer .t-btn { margin-top:2vh; font:inherit; font-size:14px; letter-spacing:.14em; text-transform:uppercase; background:var(--ink); color:var(--paper); border:0; padding:1vh 1.6vw; cursor:pointer; }
+.timer.low .t-clock { color:var(--rust); }
+.timer.done { border-color:var(--rust); }
+.timer.done .t-clock { color:var(--rust); }
+.boxes { display:grid; grid-template-columns:1fr 1fr; gap:1vw; margin-top:3vh; }
+.boxes div { border:1px solid var(--line); background:#fff; padding:1.8vh 1.2vw; font-size:clamp(16px,1.7vw,24px); line-height:1.35; }
+.boxes div b { display:block; color:var(--brass); font-size:.7em; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.6vh; }
+.boxes div.new { border-color:var(--rust); }
+.boxes div.new b { color:var(--rust); }
+
+/* timeline (story) */
+.tl { margin-top:4vh; display:grid; gap:2.2vh; }
+.tl div { display:grid; grid-template-columns:7em 1fr; gap:2vw; font-size:clamp(17px,2vw,26px); line-height:1.3; align-items:baseline; }
+.tl div span:first-child { color:var(--brass); font-weight:700; letter-spacing:.04em; }
+
+/* question slides */
+.question .statement { max-width:1000px; }
+.qmark { position:absolute; right:6vw; bottom:4vh; font-size:min(34vw,420px); line-height:.8; color:var(--paper-2); font-weight:600; z-index:-1; }
+
+/* cover */
+.cover .gigante { font-size:clamp(44px,7.4vw,108px); }
+.cover-logos { position:absolute; left:7vw; bottom:7vh; display:flex; align-items:center; gap:2.2vw; }
+.cover-logos img { height:clamp(34px,5vh,58px); width:auto; display:block; }
+.cover-logos .hair { width:1px; height:clamp(34px,5vh,58px); background:var(--line); }
+.presenter { color:var(--ink); font-size:clamp(17px,1.8vw,23px); margin-top:4vh; }
+.presenter span { color:var(--grey); margin-left:1em; }
+
+/* agenda */
+.agenda li, .lista.labels li { grid-template-columns:8em 1fr; }
+.agenda li .n { font-size:.55em; }
+
+/* chrome */
+#barra { position:fixed; left:0; top:0; height:3px; background:var(--brass); width:0; transition:width .3s; z-index:10; }
+#pag { position:fixed; right:2vw; bottom:2vh; font-size:12px; color:var(--grey); letter-spacing:.1em; z-index:10; }
+.foot { position:fixed; left:2vw; bottom:2vh; font-size:11px; color:var(--grey); letter-spacing:.14em; text-transform:uppercase; z-index:10; display:flex; align-items:center; gap:10px; }
+.foot img { height:16px; width:auto; opacity:.8; }
+body.dark-slide .foot img { filter:invert(1) brightness(1.6); opacity:.6; }
+.deck-controls { position:fixed; right:2vw; top:2vh; display:flex; gap:6px; opacity:0; transition:opacity .3s; z-index:20; }
+body.controls-visible .deck-controls { opacity:1; }
+.deck-controls button { font:inherit; font-size:12px; background:rgba(27,27,27,.75); color:var(--paper); border:0; padding:6px 10px; cursor:pointer; }
+.blackout { position:fixed; inset:0; background:#000; display:none; z-index:50; }
+body.is-blackout .blackout { display:block; }
+.deck-dialog { margin:auto; border:0; padding:3vh 2.5vw; max-width:640px; width:90vw; max-height:80vh; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+.deck-dialog::backdrop { background:rgba(0,0,0,.5); }
+.dialog-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:2vh; }
+.dialog-head button, .chapter-links button { font:inherit; background:none; border:0; cursor:pointer; }
+.chapter-links { display:grid; gap:4px; }
+.chapter-links button { text-align:left; padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.shortcuts { display:grid; grid-template-columns:9em 1fr; gap:8px; font-size:14px; }
+.shortcuts dt { font-weight:700; }
+
+
+/* CRT flicker (Ferrovial engine), recoloured in ENGIE blue */
+.crt-accent { --crt-color:#0079C8; --crt-stripe:#005A99;
+  position:relative; display:inline-block; white-space:nowrap; padding-inline-end:.12em; margin-inline-end:-.12em; padding-block:.14em; margin-block:-.14em;
+  color:var(--crt-color); -webkit-text-fill-color:transparent;
+  background:repeating-linear-gradient(0deg,var(--crt-color) 0px,var(--crt-color) 2px,var(--crt-stripe) 2px,var(--crt-stripe) 3px);
+  -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 5px #0079C825); }
+.negro .crt-accent, .chapter .crt-accent { --crt-color:#00AAFF; --crt-stripe:#0088CC; }
+.crt-accent.crt-rust { --crt-color:#D0202E; --crt-stripe:#9E1822; }
+.crt-accent::before,.crt-accent::after { content:attr(data-text); position:absolute; inset:.14em 0; pointer-events:none; opacity:0; background:none; -webkit-text-fill-color:currentColor; }
+.crt-accent::before { color:#1FB8B2; text-shadow:2px 0 #1FB8B270; }
+.crt-accent::after { color:#D4307F; text-shadow:-2px 0 #D4307F70; }
+.slide.on .crt-accent { animation:crt-signal 8.6s steps(1,end) .8s infinite, crt-scan 6.7s linear infinite; }
+.slide.on .crt-accent::before { animation:crt-tear-cyan 5.9s steps(1,end) .9s infinite; }
+.slide.on .crt-accent::after { animation:crt-tear-magenta 7.7s steps(1,end) 1.05s infinite; }
+@keyframes crt-scan { to { background-position:0 12px; } }
+@keyframes crt-signal { 0%,5.5%,19%,100% { transform:none; } 1% { transform:translateX(.012em) skewX(-2deg); filter:brightness(1.25); } 2.4% { transform:translateX(-.01em) skewX(1deg); filter:brightness(.8); } 3.5% { transform:none; filter:brightness(1.15); } 17.5% { transform:skewX(-1deg); filter:brightness(1.2); } }
+@keyframes crt-tear-cyan { 0%,7%,100% { opacity:0; transform:none; clip-path:inset(0); } 1% { opacity:.85; transform:translateX(-.045em); clip-path:inset(15% 0 62% 0); } 3% { opacity:.7; transform:translateX(.035em); clip-path:inset(63% 0 17% 0); } 5% { opacity:.5; transform:translateX(-.02em); clip-path:inset(38% 0 49% 0); } }
+@keyframes crt-tear-magenta { 0%,6%,100% { opacity:0; transform:none; clip-path:inset(0); } 1% { opacity:.8; transform:translateX(.045em); clip-path:inset(58% 0 18% 0); } 2.8% { opacity:.65; transform:translateX(-.03em); clip-path:inset(23% 0 62% 0); } 4.5% { opacity:.4; transform:translateX(.02em); clip-path:inset(76% 0 10% 0); } }
+@media (prefers-reduced-motion:reduce) { .crt-accent { background:none; -webkit-text-fill-color:currentColor; filter:none; animation:none !important; } }
+
+/* Full-bleed photos with a slow Ken Burns zoom */
+.slide.foto { padding:0; background:#0B1A2E; }
+.slide.foto > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.slide.foto.contain > img { object-fit:contain; padding:5vh 5vw 9vh; }
+.slide.foto.on > img { animation:kenburns 14s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes kenburns { from { transform:scale(1.14); filter:brightness(.6); } 25% { filter:brightness(1); } to { transform:scale(1); } }
+.foto .cap { position:absolute; left:6vw; bottom:9vh; max-width:70vw; color:#F6F7F8; font-size:clamp(22px,3vw,42px); line-height:1.2; font-weight:600; text-shadow:0 3px 18px rgba(0,0,0,.85); }
+.foto .cap small { display:block; font-size:.45em; letter-spacing:.16em; text-transform:uppercase; color:#00AAFF; margin-bottom:1.2vh; font-weight:700; }
+.credit { position:absolute; right:2vw; bottom:5vh; font-size:10px; color:rgba(247,244,238,.6); letter-spacing:.04em; z-index:3; }
+.split .credit, .slide:not(.foto):not(.zoomtour) .credit { color:var(--grey); }
+
+/* Split: photo with slow zoom on the left, text on the right */
+.split { display:grid; grid-template-columns:40% 1fr; gap:5vw; align-items:center; width:100%; max-width:1280px; }
+.split .ph { height:72vh; overflow:hidden; background:#000; box-shadow:8px 10px 0 rgba(27,27,27,.12); }
+.split .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+.slide.on .split .ph img { animation:kenburns 16s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Zoom tour: each click flies the camera to a detail */
+.slide.zoomtour { background:#0B1A2E; padding:5vh 4vw 11vh; flex-direction:column; }
+.zt-clip { display:inline-block; overflow:hidden; line-height:0; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.zt-img { display:block; max-height:72vh; max-width:88vw; width:auto; height:auto; transform-origin:50% 50%; transition:transform 1.6s cubic-bezier(.65,0,.25,1); }
+.zt-cap { margin-top:3vh; color:#F6F7F8; font-size:clamp(20px,2.6vw,38px); line-height:1.3; text-align:center; max-width:1000px; min-height:2.6em; }
+.zt-cap b { color:#00AAFF; font-weight:600; }
+.zt-cap small { display:block; font-size:.5em; letter-spacing:.16em; text-transform:uppercase; color:#AEB8C2; margin-bottom:.8vh; }
+.zoomtour .step.zt { display:none; }
+.zoomtour.sheet .zt-clip { display:flex; align-items:center; justify-content:center; width:min(72vw,1150px); height:70vh; background:#F6F7F8; }
+.zoomtour.sheet .zt-img { width:100%; max-width:none; max-height:none; flex:none; }
+.surnames { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4vw; margin-top:4vh; }
+.surnames div { background:#fff; border:1px solid var(--line); padding:2.2vh 1.2vw; }
+.surnames b { display:block; font-size:clamp(20px,2.3vw,32px); font-weight:600; }
+.surnames span { font-size:clamp(13px,1.2vw,16px); color:var(--grey); }
+
+.objective { border-left:4px solid var(--brass); padding-left:2vw; }
+/* illustration slot: a square image on the right; the text narrows only once the file has loaded */
+.art { position:absolute; right:5vw; top:50%; transform:translateY(-50%); height:min(68vh,36vw); aspect-ratio:1; object-fit:contain; opacity:.78; pointer-events:none; z-index:0;
+  -webkit-mask-image:repeating-linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.5) 2px 3px),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); mask-image:repeating-linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.5) 2px 3px),linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); -webkit-mask-composite:source-in; mask-composite:intersect;
+  filter:drop-shadow(1.5px 0 0 rgba(31,184,178,.32)) drop-shadow(-1.5px 0 0 rgba(212,48,127,.26)); }
+.slide.on .art { animation:art-glitch 9.3s steps(1,end) 1.4s infinite; }
+@keyframes art-glitch {
+  0%,3%,47%,100% { transform:translateY(-50%); opacity:.78; filter:drop-shadow(1.5px 0 0 rgba(31,184,178,.32)) drop-shadow(-1.5px 0 0 rgba(212,48,127,.26)); }
+  1% { transform:translate(4px,-50%); opacity:.6; filter:drop-shadow(6px 0 0 rgba(31,184,178,.5)) drop-shadow(-6px 0 0 rgba(212,48,127,.45)); }
+  2% { transform:translate(-3px,-50%); opacity:.85; filter:drop-shadow(-4px 0 0 rgba(31,184,178,.45)) drop-shadow(4px 0 0 rgba(212,48,127,.4)); }
+  46% { transform:translate(2px,-50%); opacity:.66; filter:drop-shadow(3px 0 0 rgba(31,184,178,.45)) drop-shadow(-3px 0 0 rgba(212,48,127,.4)); } }
+.slide.has-art .inner { position:relative; z-index:1; }
+/* the real chart: full-bleed canvas, caption top left */
+.slide.tower { padding:0; }
+.tw-canvas { position:absolute; inset:0; width:100%; height:100%; }
+.tw-cap { position:absolute; left:6vw; top:11vh; width:46vw; color:#F6F7F8; font-size:clamp(24px,3.3vw,50px); line-height:1.2; }
+.tw-cap small { display:block; font-size:.42em; letter-spacing:.16em; text-transform:uppercase; color:#AEB8C2; margin-bottom:1vh; }
+.tw-cap b { color:#00AAFF; font-weight:600; } .tw-cap b.r { color:#E5484D; }
+.tower .step.tw { display:none; }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:2.6vw; margin-top:3vh; }
+.trio div { border-top:3px solid var(--grey); padding-top:1.6vh; }
+.trio small { display:block; font-size:clamp(11px,1vw,14px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); margin-bottom:.8vh; }
+.trio b { display:block; font-size:clamp(24px,2.8vw,42px); font-weight:600; line-height:1.1; color:var(--ink); }
+.trio span { display:block; margin-top:1.5vh; font-size:clamp(14px,1.4vw,21px); line-height:1.3; color:var(--ink); }
+.trio span i { display:block; font-style:normal; font-size:.62em; letter-spacing:.15em; text-transform:uppercase; color:var(--grey); margin-bottom:.25vh; }
+.trio .bad { border-color:var(--rust); } .trio .bad b { color:var(--rust); }
+.trio .good { border-color:var(--brass); } .trio .good b { color:var(--brass); }
+.mult { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:1.4vw; align-items:start; margin-top:4.5vh; }
+.mult div { border-top:3px solid var(--brass); padding-top:1.4vh; }
+.mult b { display:block; font-size:clamp(19px,2.1vw,30px); letter-spacing:.08em; text-transform:uppercase; color:var(--brass); font-weight:700; }
+.mult span { display:block; font-size:clamp(15px,1.5vw,22px); color:var(--ink); margin-top:.8vh; line-height:1.3; }
+.mult i { font-style:normal; font-size:clamp(26px,3.2vw,48px); color:var(--grey); line-height:1.4; }
+.tower .src { position:absolute; left:6vw; bottom:4.5vh; margin:0; color:#8794A1; max-width:46vw; }
+.slide.has-art .inner > * { max-width:min(100%,50vw); }
+.objective .statement { font-size:clamp(28px,4vw,60px); }
+.obj-out { display:inline-block; margin-top:3.5vh; font-size:clamp(14px,1.4vw,20px); letter-spacing:.14em; text-transform:uppercase; color:var(--brass); font-weight:700; border:1.5px solid var(--brass); padding:1vh 1.2vw; }
+.bundle { display:grid; grid-template-columns:repeat(5,1fr); gap:1vw; margin-top:4vh; }
+.bundle div { border:1.5px solid var(--line); background:#fff; padding:2.4vh 1vw; text-align:center; font-size:clamp(16px,1.8vw,26px); line-height:1.3; transition:all .4s; }
+.bundle div.ai { border-color:var(--brass); background:#E1F2FC; }
+
+.slide.film { background:#000; flex-direction:column; padding:0; }
+.film .frame { position:absolute; inset:0; background:#000 center/cover no-repeat; }
+.film .frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.film .play { position:absolute; inset:0; margin:auto; width:fit-content; height:fit-content; font:inherit; font-size:clamp(16px,1.6vw,22px); letter-spacing:.08em; background:rgba(27,27,27,.85); color:#F6F7F8; border:1.5px solid #00AAFF; padding:1.6vh 2vw; cursor:pointer; }
+.film .play:hover { background:#0079C8; }
+.film .film-cap { position:absolute; left:0; right:0; bottom:6vh; z-index:2; pointer-events:none; text-shadow:0 2px 10px #000; color:#E6EAEE; font-size:clamp(13px,1.2vw,16px); letter-spacing:.06em; text-align:center; }
+.film .film-cap b { color:#F6F7F8; }
+
+.rail { position:fixed; top:2.2vh; left:0; right:0; display:none; justify-content:center; gap:2.2vw; z-index:9; font-size:clamp(10px,.9vw,13px); letter-spacing:.14em; text-transform:uppercase; color:var(--grey); pointer-events:none; }
+.rail.on { display:flex; }
+.rail span { opacity:.55; }
+.rail span.now { opacity:1; color:#0079C8; font-weight:700; border-bottom:2px solid #0079C8; padding-bottom:3px; }
+body.dark-slide .rail span { color:#AEB8C2; }
+body.dark-slide .rail span.now { color:#00AAFF; border-color:#00AAFF; }
+
+/* Time journey (from the Ferrovial deck) */
+.slide.viaje { padding:0; background:#000; }
+.vj-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.vj-hud { position:absolute; top:6vh; left:50%; transform:translateX(-50%); text-align:center; z-index:3; pointer-events:none; transition:opacity .5s ease; }
+.viaje.zoomed .vj-hud, .viaje.zoomed .vj-minimap { opacity:0; }
+.vj-year { font-weight:600; font-size:clamp(3.2rem,7.5vw,6.5rem); color:#F6F7F8; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; transition:filter .3s ease; }
+.vj-year.traveling { filter:blur(1.5px); }
+.vj-year.pop { animation:vjPop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes vjPop { 0% { transform:scale(.96); } 100% { transform:scale(1); } }
+.vj-underline { width:120px; height:3px; border-radius:2px; background:#00AAFF; margin:14px auto 0; transition:width .5s ease; }
+.vj-hud.traveling .vj-underline { width:320px; }
+.vj-minimap { position:absolute; bottom:9vh; left:50%; transform:translateX(-50%); width:min(70vw,980px); height:60px; z-index:3; pointer-events:none; transition:opacity .5s ease; }
+.vj-track { position:absolute; top:24px; left:0; width:100%; height:2px; background:rgba(248,248,246,.18); }
+.vj-tick { position:absolute; top:17px; width:2px; height:16px; background:rgba(248,248,246,.4); transform:translateX(-50%); opacity:0; transition:opacity .8s ease; }
+.vj-lbl { position:absolute; top:40px; transform:translateX(-50%); font:500 11px var(--sans); letter-spacing:.08em; color:#8a8a93; white-space:nowrap; opacity:0; transition:opacity .8s ease; }
+.vj-tick.visited, .vj-lbl.visited { opacity:1; }
+.vj-lbl.current { color:#F6F7F8; font-weight:700; }
+.vj-cursor { position:absolute; top:25px; width:14px; height:14px; border-radius:50%; background:#00AAFF; transform:translate(-50%,-50%); box-shadow:0 0 0 5px rgba(0,170,255,.18),0 0 18px rgba(0,170,255,.6); }
+.vj-flash { position:absolute; inset:0; z-index:4; pointer-events:none; background:#fff; opacity:0; }
+.vj-flash.active { animation:vjFlash .35s ease-out; }
+@keyframes vjFlash { 0% { opacity:.45; } 100% { opacity:0; } }
+.travel-fallback { display:none; position:absolute; inset:0; background:linear-gradient(0deg,#000b,#0005),url('img/viaje-rome.jpg?v=colosseo') center/cover; align-items:center; justify-content:center; font-size:clamp(60px,14vw,180px); color:#fff; font-weight:600; }
+.viaje.fallback .travel-fallback { display:flex; }
+.viaje.fallback .vj-canvas,.viaje.fallback .vj-hud,.viaje.fallback .vj-minimap { display:none; }
+
+.how { display:grid; grid-template-columns:1fr auto; gap:5vw; align-items:center; }
+.qr { text-align:center; }
+.qr img { width:min(24vw,300px); height:auto; display:block; border:1px solid var(--line); }
+.qr small { display:block; margin-top:1.4vh; font-size:clamp(12px,1.1vw,16px); color:var(--grey); letter-spacing:.04em; }
+.act-tag { display:inline-block; background:#0079C8; color:#fff; font-size:clamp(13px,1.3vw,19px); letter-spacing:.14em; text-transform:uppercase; font-weight:700; padding:.9vh 1.2vw; margin-bottom:3vh; }
+
+.chapter .inner { max-width:none; padding-right:36vw; }
+.act-num { position:absolute; right:7vw; top:50%; transform:translateY(-50%); font-size:min(56vh,21vw); font-weight:600; line-height:1; letter-spacing:.02em; font-family:Georgia,"Times New Roman",serif; }
+.act-num .crt-accent { --crt-color:#00AAFF; --crt-stripe:#0077B3; background:repeating-linear-gradient(0deg,var(--crt-color) 0px,var(--crt-color) 5px,var(--crt-stripe) 5px,var(--crt-stripe) 8px); -webkit-background-clip:text; background-clip:text; }
+.slide.on .act-num .crt-accent { animation:crt-signal 3.4s steps(1,end) .4s infinite, crt-scan 2.2s linear infinite; }
+.slide.on .act-num .crt-accent::before { animation:crt-tear-cyan 2.9s steps(1,end) .5s infinite; }
+.slide.on .act-num .crt-accent::after { animation:crt-tear-magenta 3.7s steps(1,end) .65s infinite; }
+
+.film.playing .film-cap { display:none; }
+.film video { object-fit:contain; }
+
+/* Photo zoom tours are full-bleed; the caption sits on the image */
+.zoomtour:not(.sheet) { padding:0; }
+.zoomtour:not(.sheet) .zt-clip { position:absolute; inset:0; display:block; box-shadow:none; }
+.zoomtour:not(.sheet) .zt-img { width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; }
+.zoomtour:not(.sheet) .zt-cap { position:absolute; left:0; right:0; bottom:0; margin:0; max-width:none; padding:16vh 8vw 9vh; background:linear-gradient(0deg,rgba(15,20,26,.92),rgba(15,20,26,.55) 55%,transparent); font-size:clamp(24px,3.2vw,48px); z-index:2; }
+.zoomtour.framed-tour .zt-clip { width:min(100vw, 177.68vh); aspect-ratio:1672/941; height:auto; margin:auto; }
+@media (prefers-reduced-motion:reduce) { .framed-tour .zt-img { transition:none; } }
+
+
+.foto .cap.big { left:0; right:0; bottom:auto; top:9vh; transform:none; max-width:none; text-align:center; font-size:clamp(44px,7.5vw,124px); letter-spacing:-.01em; text-shadow:0 4px 40px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6); }
+.slide.foto:has(.cap.big) > img { filter:brightness(.75); }
+
+.slide.foto::after { content:''; position:absolute; left:0; right:0; bottom:0; height:38vh; background:linear-gradient(0deg,rgba(15,20,26,.9),transparent); pointer-events:none; }
+.foto .cap, .foto .credit { z-index:2; }
+
+.bars { margin-top:3.5vh; display:grid; gap:1.5vh; }
+.bars .row { display:grid; grid-template-columns:19em 1fr; gap:1.4vw; align-items:center; font-size:clamp(17px,1.9vw,27px); }
+.bars .row span:first-child { text-align:right; }
+.bars .bar { height:3.6vh; background:#6E7B87; position:relative; width:calc(var(--v) * 1%); min-width:4px; }
+.bars .bar b { position:absolute; left:calc(100% + .5em); top:50%; transform:translateY(-50%); font-weight:700; white-space:nowrap; }
+.bars .row.hot .bar { background:#D0202E; } .bars .row.hot span:first-child { color:#D0202E; font-weight:700; }
+.bars .row.cool .bar { background:#0079C8; } .bars .row.cool span:first-child { color:#0079C8; font-weight:700; }
+
+.typed { min-height:2.4em; }
+.typed::after { content:'▍'; color:#00AAFF; animation:blink 1s steps(1) infinite; margin-left:.05em; }
+.typed.done::after { opacity:0; animation:none; }
+@keyframes blink { 50% { opacity:0; } }
+
+.slide.five > img { filter:brightness(.6) saturate(.85); }
+.slide.five.on > img { animation:fivepush 40s linear both; }
+@keyframes fivepush { from { transform:scale(1); } to { transform:scale(1.18); } }
+.five-text { position:absolute; left:7vw; right:7vw; bottom:12vh; z-index:2; color:#F6F7F8; text-align:left; }
+.five-text .quote { font-size:clamp(30px,4.6vw,72px); text-shadow:0 3px 26px rgba(0,0,0,.75); max-width:15em; }
+.five-text .sub { color:#E6EAEE; text-shadow:0 2px 14px rgba(0,0,0,.8); }
+.five-text .sub strong { color:#fff; }
+
+.beats { min-height:3.2em; display:flex; align-items:flex-end; }
+.beats p { display:none; font-size:clamp(30px,4.6vw,72px); line-height:1.22; text-shadow:0 3px 26px rgba(0,0,0,.75); max-width:16em; }
+.beats p { font-style:italic; }
+.beats p.now { display:block; animation:entra .5s ease; }
+
+@media (max-width:760px) {
+  .clips, .practice-flow, .dos, .exercise, .boxes, .split, .surnames { grid-template-columns:1fr; }
+  .split .ph { height:36vh; }
+  .slide { overflow-y:auto; align-items:flex-start; }
+}
+
+/* The newer clipping lands over the original report on the presenter's cue. */
+.klarna-press { background:radial-gradient(ellipse at 45% 46%,#38424a,#1c252c 78%); }
+.press-stack { display:grid; place-items:center; width:100%; isolation:isolate; }
+.press-cut { grid-area:1/1; width:min(70vw,940px); box-sizing:border-box; padding:clamp(17px,3.1vw,48px); background:white; color:#17212b; text-align:left; box-shadow:0 2px 1px #0002,0 18px 50px #0005; transform:rotate(-1.6deg); transition:transform .65s ease,filter .65s ease; }
+.press-cut header { display:flex; align-items:baseline; justify-content:space-between; gap:1em; border-bottom:2px solid currentColor; padding-bottom:1.2vh; margin-bottom:2.7vh; }
+.press-cut a { color:inherit; font-weight:700; font-size:clamp(16px,2vw,32px); text-decoration:none; }
+.press-cut time { font-size:clamp(12px,1.35vw,19px); }
+.press-cut img { display:block; width:100%; max-height:36vh; object-fit:contain; object-position:left; }
+.press-cut p { margin:2.4vh 0 0; font:clamp(15px,1.55vw,24px)/1.35 Georgia,serif; }
+.press-cut.step { visibility:hidden; transform:translate(7%,-8%) rotate(4deg) scale(1.04); transition:opacity .45s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility .45s; }
+.press-cut.step.on { visibility:visible; transform:translate(3%,5%) rotate(.8deg); }
+.press-stack:has(.step.on) .press-cut:first-child { transform:translate(-5%,-8%) rotate(-4deg) scale(.96); filter:brightness(.83); }
+@media (max-width:760px) { .press-cut { width:83vw; } }
+@media (prefers-reduced-motion:reduce) { .press-cut,.press-cut.step { transition:none; } }
+/* Archive portrait, Act III */
+.slide.foto.olivetti-portrait { overflow:hidden; background:#17191b; }
+.slide.olivetti-portrait > img { width:68%; object-position:50% 21%; transform-origin:45% 27%; }
+.slide.olivetti-portrait::after { inset:0; height:100%; background:linear-gradient(90deg,transparent 36%,rgba(23,25,27,.32) 48%,#17191b 68%); }
+.olivetti-words { position:absolute; z-index:2; left:54%; right:5%; top:50%; transform:translateY(-50%); color:#fff; }
+.olivetti-words blockquote { font-size:clamp(24px,min(3.45vw,6.2vh),64px); line-height:1.15; font-style:italic; text-wrap:pretty; }
+.olivetti-words p { margin-top:2.8vh; font-size:clamp(15px,min(1.55vw,3.5vh),29px); line-height:1.4; color:#d4d6d5; }
+.olivetti-words figcaption { margin-top:3.2vh; font-size:clamp(12px,1.05vw,20px); font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+@media (max-aspect-ratio:1/1) {
+  .slide.olivetti-portrait > img { width:100%; object-position:50% 12%; }
+  .slide.olivetti-portrait::after { background:linear-gradient(0deg,#17191b 2%,rgba(23,25,27,.94) 28%,rgba(23,25,27,.72) 47%,transparent 67%); }
+  .olivetti-words { left:7%; right:7%; top:auto; bottom:11%; transform:none; }
+  .olivetti-words blockquote { font-size:clamp(20px,min(6.4vw,4vh),44px); }
+  .olivetti-words p, .olivetti-words figcaption { margin-top:1.6vh; }
+}
+@media (prefers-reduced-motion:reduce) { .slide.olivetti-portrait.on > img { animation:none; } }
+/* A single example follows each audience response. */
+.cdp-task-examples { display:grid; margin-top:4vh; }
+.cdp-task-examples .step { grid-area:1 / 1; visibility:hidden; border-left:3px solid var(--brass); padding-left:1em; font-size:clamp(22px,2.55vw,40px); line-height:1.32; text-wrap:pretty; }
+.cdp-task-examples .step.on:not(:has(~ .on)) { visibility:visible; }
+.cdp-task-examples small { display:block; margin-bottom:.6em; color:var(--brass); font-size:.56em; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+/* Illustrated responsibilities, revealed in speaking order. */
+.role-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.4vw; margin-top:3vh; list-style:none; }
+.role-gallery li { font-size:clamp(16px,1.55vw,24px); line-height:1.32; }
+.role-gallery li:not(.on) { visibility:hidden; }
+.role-gallery li::before { content:""; display:block; width:min(100%,23vh); aspect-ratio:1; margin-bottom:1.3vh; background:url('img/art-roles.webp') var(--spot) / 200% 200% no-repeat; mask-image:radial-gradient(ellipse closest-side,#000 82%,transparent 110%); }
+.role-gallery b { display:block; color:var(--brass); text-transform:uppercase; letter-spacing:.12em; font-size:.78em; margin-bottom:.45em; }
+@media (max-width:700px) and (orientation:portrait) {
+  .role-gallery { grid-template-columns:1fr 1fr; gap:2vh 5vw; }
+  .role-gallery li::before { width:min(100%,13vh); }
+  .illustrated-roles .statement { font-size:clamp(24px,6.5vw,38px); }
+}
+/* Keep the steam anchored to the crema as the photograph is cropped. */
+.slide.espresso-break { overflow:hidden; }
+.espresso-scene { position:absolute; top:50%; left:68%; width:max(100vw,calc(100vh * 1672 / 941)); aspect-ratio:1672/941; transform:translate(-68%,-50%); isolation:isolate; }
+.espresso-scene > img:first-child { display:block; width:100%; }
+.espresso-steam { position:absolute; left:57%; top:6%; width:16%; height:42%; mix-blend-mode:screen; }
+.espresso-break .gigante { position:absolute; left:9vw; top:45%; z-index:2; color:#fff9ee; text-shadow:0 2px 18px #23170d80; }
+@media (max-aspect-ratio:1/1) { .espresso-break .gigante { top:12%; left:7vw; } }
+@media (prefers-reduced-motion:reduce) { .espresso-steam { display:none; } }
+
+/* ENGIE accents */
+#barra { background:linear-gradient(90deg,#00AAFF,#23D2B5); }
+.cover::after { content:''; position:absolute; left:0; right:0; bottom:0; height:10px; background:linear-gradient(90deg,#00AAFF,#23D2B5); }
+.cover .brand { position:absolute; left:7vw; bottom:7vh; font-size:clamp(22px,2.4vw,34px); font-weight:700; letter-spacing:.22em; color:#00AAFF; }
+.foot b { color:#0079C8; letter-spacing:.22em; }
+body.dark-slide .foot b { color:#00AAFF; }
+.prompt { font-family:"SF Mono",Menlo,"Courier New",monospace; font-size:clamp(14px,1.45vw,20px); line-height:1.5; background:#fff; border:1px solid var(--line); padding:2.4vh 1.8vw; }
+.prompt.bad { border-left:4px solid var(--rust); color:var(--grey); }
+.prompt.good { border-left:4px solid var(--brass); }
+.prompt small { display:block; font-family:var(--sans); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin-bottom:1.2vh; }
+.prompt.bad small { color:var(--rust); } .prompt.good small { color:var(--brass); }
+.trio.cases span { font-size:clamp(13px,1.3vw,19px); }
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<div class="foot"><b>ENGIE</b> IT · Taller de IA</div>
+<div id="pag"></div>
+<div class="rail" id="rail"><span>1 · Deja de repetirte</span><span>2 · No parchees, rediseña</span><span>3 · Crea valor nuevo</span></div>
+
+<!-- ============================ APERTURA ============================ -->
+
+<section class="slide cover" data-chapter="Portada"><div class="inner">
+  <div class="kicker">Taller de IA · Sistemas e IT</div>
+  <div class="gigante">De apagar fuegos<br><strong><span class="crt-accent" data-text="a crear valor.">a crear valor.</span></strong></div>
+  <div class="presenter">Javier Fuentes Ibáñez</div>
+</div>
+<div class="brand">ENGIE</div>
+</section>
+
+<section class="slide negro" data-title="Para qué"><div class="inner">
+  <div class="statement">Ya usáis IA cada día.<br><strong>La pregunta es <span class="crt-accent" data-text="para qué." style="font-weight:700">para qué.</span></strong></div>
+</div></section>
+
+<section class="slide steps shift-practice no-answer" data-title="Manos arriba"><div class="inner">
+  <div class="practice-top"><div class="kicker">Manos arriba</div></div>
+  <div class="statement">¿Quién ha usado IA esta semana para…?</div>
+  <div class="practice-flow"><span>Escribir o contestar un correo</span><span>Resumir un documento o una reunión</span><span>Analizar un Excel</span></div>
+  <div class="practice-reveal step"><b>Y ahora la difícil</b><p>¿Quién tiene algo que la IA haga sola, cada semana, sin que se lo pida?</p></div>
+</div></section>
+
+<section class="slide" data-chapter="Hoy" data-title="Hoy"><div class="inner">
+  <div class="kicker">Hoy · tres bloques</div>
+  <ul class="lista agenda">
+    <li><span class="n">01</span>Deja de repetirte<small>Actividad 1 · Vuestro mapa de tareas repetidas</small></li>
+    <li><span class="n">02</span>No parchees, rediseña<small>Actividad 2 · Un proceso, desde cero</small></li>
+    <li><span class="n">03</span>Crea valor nuevo<small>Actividad 3 · Vuestra cartera de casos</small></li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-title="Dos maneras"><div class="inner">
+  <div class="kicker">Dos maneras de usar la IA</div>
+  <div class="dos">
+    <div class="step"><div class="big-n">Eficiencia</div><div class="big-l">Hacer lo mismo <strong>con menos esfuerzo.</strong></div></div>
+    <div class="step"><div class="big-n" style="color:#1FB89E">Valor</div><div class="big-l">Hacer lo que hoy <strong>no se puede hacer.</strong></div></div>
+  </div>
+  <div class="sub step">Hoy trabajamos las dos. <strong>En ese orden.</strong></div>
+</div></section>
+
+<section class="slide negro" data-title="Menos gente, más demanda"><div class="inner">
+  <div class="statement">Menos gente, más demanda.<br><strong>No se arregla trabajando más.<br>Se arregla <span class="crt-accent" data-text="cambiando el trabajo." style="font-weight:700">cambiando el trabajo.</span></strong></div>
+</div></section>
+
+<!-- ============================ BLOQUE 1 ============================ -->
+
+<section class="slide chapter" data-act="1" data-chapter="1 · Deja de repetirte"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="1">1</span></div><div class="inner">
+  <div class="gigante">Deja de<br><strong><span class="crt-accent" data-text="repetirte.">repetirte.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 1"><img class="art" src="img/art-chair.png" alt="Una silla de oficina con una chaqueta en el respaldo" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Encontrar lo que repetís cada semana<br>y <strong>dejar de hacerlo a mano.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Falta de contexto"><div class="inner">
+  <div class="kicker">Cuando la IA responde mal</div>
+  <div class="statement">Casi siempre le faltaba <strong>algo que tú sabías.</strong></div>
+  <div class="sub step">No es tonta. <strong>No le contamos lo que sabemos.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Un buen encargo"><div class="inner">
+  <div class="kicker">Un buen encargo tiene cinco partes</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">CONTEXTO</span>Quién eres, para quién es, qué ha pasado antes</li>
+    <li class="step"><span class="n">OBJETIVO</span>Qué vas a decidir con la respuesta</li>
+    <li class="step"><span class="n">MATERIAL</span>Los documentos, no un resumen de memoria</li>
+    <li class="step"><span class="n">FORMATO</span>Tabla, correo, cinco líneas…</li>
+    <li class="step"><span class="n">CRITERIO</span>Qué es una buena respuesta, y qué no</li>
+  </ul>
+  <div class="sub step">Escríbelo una vez. <strong>Guárdalo. Reúsalo.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Antes y después"><div class="inner">
+  <div class="kicker">El mismo encargo, dos veces</div>
+  <div class="dos" style="gap:3vw">
+    <div class="prompt bad"><small>Así</small>Resume las incidencias del mes.</div>
+    <div class="prompt good step"><small>Mejor así</small>Soy responsable de aplicaciones en una empresa de energía. Te adjunto el export de incidencias de noviembre. Agrúpalas por aplicación y por causa probable. Dame las cinco aplicaciones con más horas de soporte y, para cada una, si el problema parece de la aplicación, del proceso o del usuario. Una tabla de cinco filas. Si un dato no está en el fichero, dilo.</div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-chapter="La escalera" data-title="La escalera"><div class="inner">
+  <div class="kicker">Cinco escalones</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>Pregunta suelta<small>Cada vez empiezas de cero</small></li>
+    <li class="step"><span class="n">02</span>Instrucción guardada<small>Tu mejor encargo, listo para reutilizar</small></li>
+    <li class="step"><span class="n">03</span>Agente con conocimiento<small>Tus documentos y tus criterios, siempre cargados</small></li>
+    <li class="step"><span class="n">04</span>Agente que trabaja solo<small>Con calendario y herramientas: “cada lunes a las 8…”</small></li>
+    <li class="step"><span class="n">05</span>Proceso rediseñado<small>La IA hace lo repetitivo. La persona, las excepciones</small></li>
+  </ul>
+  <div class="sub step">Casi todos estamos en el 1. <strong>El salto está en el 2 y el 3.</strong></div>
+</div></section>
+
+<section class="slide steps shift-practice no-answer" data-title="Cada lunes"><div class="inner">
+  <div class="practice-top"><div class="kicker">Un ejemplo pequeño</div></div>
+  <div class="statement">Cada lunes le preguntas a la IA:<br><strong>“¿Qué correos tengo sin contestar?”</strong></div>
+  <div class="practice-reveal step"><b>Escalón 4</b><p>Escríbelo una vez y prográmalo. Cada lunes a las 8: peticiones sin respuesta, lo que prometiste y a quién.</p><p class="practice-debate">¿Qué le preguntas a la IA todas las semanas?</p></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Lo que ya tenéis" data-title="Lo que ya tenéis"><div class="inner">
+  <div class="kicker">Lo que ya tenéis</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">COPILOT</span>Busca en tu correo, Teams y documentos<small>Encuentra lo que no recuerdas dónde está</small></li>
+    <li class="step"><span class="n">EXCEL</span>Copilot dentro de la hoja<small>Y puedes elegir el modelo</small></li>
+    <li class="step"><span class="n">AGENTES</span>Tu instrucción + tus documentos = tu agente<small>Agent Builder, sin programar</small></li>
+    <li class="step"><span class="n">PORTAL</span>El portal de IA del grupo<small>Agentes publicados por otros equipos, listos para usar</small></li>
+    <li class="step"><span class="n">STUDIO</span>Agentes con flujos y conexiones<small>Copilot Studio y Power Automate</small></li>
+  </ul>
+</div></section>
+
+<section class="slide negro" data-title="La etiqueta"><div class="inner">
+  <div class="statement">Antes de pegar un documento,<br><strong>mira su <span class="crt-accent" data-text="etiqueta." style="font-weight:700">etiqueta.</span></strong></div>
+  <div class="sub">Cada nivel de confidencialidad tiene sus herramientas.</div>
+</div></section>
+
+<section class="slide steps" data-title="Qué frena la IA"><div class="inner">
+  <div class="kicker">Lo que más frena la IA en las empresas</div>
+  <div class="bars">
+    <div class="row hot"><span>Demasiado resultado para revisar</span><div class="bar" style="--v:70"><b>49</b></div></div>
+    <div class="row"><span>La gente se resiste a usarla</span><div class="bar" style="--v:61"><b>43</b></div></div>
+    <div class="row"><span>Hace falta revisión experta</span><div class="bar" style="--v:60"><b>42</b></div></div>
+    <div class="row"><span>Falta de formación</span><div class="bar" style="--v:37"><b>26</b></div></div>
+    <div class="row cool step"><span>Regulación</span><div class="bar" style="--v:6"><b>4</b></div></div>
+  </div>
+  <div class="src" style="display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1.1em"><img src="img/anthropic-wordmark.svg" alt="Anthropic" width="570" height="64" style="width:clamp(100px,10vw,154px);height:auto"><span>Menciones en 66 entrevistas, 58 empresas · noviembre de 2026</span></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Comprobar sin revisarlo todo" data-title="Comprobar sin revisarlo todo"><div class="inner">
+  <div class="kicker">Comprobar sin revisarlo todo</div>
+  <ul class="lista compact labels">
+    <li class="step"><span class="n">FUENTE</span>Pide el documento y la página de cada dato</li>
+    <li class="step"><span class="n">LÍMITES</span>“Si no está en el material, dilo”</li>
+    <li class="step"><span class="n">CRÍTICO</span>Una segunda IA busca los fallos de la primera</li>
+    <li class="step"><span class="n">MUESTRA</span>Pocos casos, a fondo. No todo, por encima</li>
+    <li class="step"><span class="n">TRAMPA</span>Mete un error conocido y mira si lo encuentra</li>
+  </ul>
+  <div class="sub step">El paracaídas se revisa. <strong>No se desmonta cada vez.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Quién gana más"><div class="inner">
+  <div class="kicker">5.179 agentes de soporte reciben un asistente de IA</div>
+  <div class="dos">
+    <div class="step"><div class="big-n">+34%</div><div class="big-l">más casos resueltos por hora entre los <strong>recién llegados</strong></div></div>
+    <div class="step"><div class="big-n" style="color:var(--grey)">≈0</div><div class="big-l">de mejora entre los <strong>más veteranos</strong></div></div>
+  </div>
+  <div class="sub step">La IA da a los nuevos lo que los veteranos tardaron años en aprender.<br><strong>¿Cómo incorporáis hoy a alguien nuevo?</strong></div>
+  <div class="src" style="display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1.1em"><img src="img/stanford-wordmark.svg" alt="Stanford" width="640" height="134" style="width:clamp(90px,9vw,140px);height:auto"><span>Brynjolfsson, Li y Raymond, 2023</span></div>
+</div></section>
+
+<section class="slide steps" data-title="Lo que no conviene delegar"><img class="art" src="img/art-ladder.png" alt="Una escalera con los peldaños de abajo rotos" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner">
+  <div class="kicker">Lo que no conviene delegar</div>
+  <div class="statement">El criterio no se enseña.<br>Se <strong>fabrica</strong> haciendo el trabajo.</div>
+  <div class="sub step">Si la IA lee todos los CV, ¿quién aprende a leerlos?<br><strong>Decide qué sigues haciendo tú, a propósito.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 1 · Tareas repetidas" data-title="Actividad 1 · Tareas repetidas"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 1</div>
+    <div class="statement">Escribe <strong>tres tareas</strong> que repites cada semana o cada mes.</div>
+    <div class="boxes">
+      <div><b>Tarea</b>Qué haces y con qué datos</div>
+      <div><b>Frecuencia</b>Día, semana, mes, trimestre</div>
+      <div><b>Tiempo</b>Horas al mes</div>
+      <div class="new"><b>Escalón</b>¿En cuál está hoy? ¿A cuál podría llegar?</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="15"></div>
+</div></section>
+
+<section class="slide steps" data-title="Puesta en común 1"><div class="inner">
+  <div class="act-tag">Actividad 1 · en voz alta</div>
+  <div class="statement">La tarea que <strong>más horas os come.</strong></div>
+  <div class="sub">¿Hasta qué escalón podría subir <strong>en un mes?</strong></div>
+</div></section>
+
+<section class="slide negro" data-title="Fin del bloque 1"><div class="inner">
+  <div class="statement">La IA no suele fallar por falta de inteligencia.<br><strong>Falla por falta de <span class="crt-accent" data-text="contexto." style="font-weight:700">contexto.</span></strong></div>
+</div></section>
+
+<section class="slide negro" data-chapter="Pausa" data-title="Pausa"><div class="inner">
+  <div class="gigante">Café.</div>
+</div></section>
+
+<!-- ============================ BLOQUE 2 ============================ -->
+
+<section class="slide chapter" data-act="2" data-chapter="2 · No parchees, rediseña"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="2">2</span></div><div class="inner">
+  <div class="gigante">No parchees.<br><strong><span class="crt-accent" data-text="Rediseña.">Rediseña.</span></strong></div>
+</div></section>
+
+<section class="slide foto" data-title="Fábricas, 1900"><img src="img/line-shaft.jpg" alt="Una fábrica movida por correas desde un único eje en el techo">
+  <div class="cap"><small>Fábricas, 1900</small>Cambiaron el vapor por la electricidad y mantuvieron la misma fábrica.<br>La mejora tardó veinte años.</div>
+  <div class="credit">Fuente: Paul David, 1990 · Foto: HAER, Library of Congress</div>
+</section>
+
+<section class="slide negro steps" data-title="Rehacer"><div class="inner">
+  <div class="statement" style="text-wrap:balance">Algunos procesos no se parchean.<br><strong>Se <span class="crt-accent" data-text="rehacen." style="font-weight:700">rehacen.</span></strong></div>
+  <div class="sub step">Si la IA hiciera este trabajo desde el principio, <strong>¿cómo sería el proceso?</strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 2"><img class="art" src="img/art-stamp.png" alt="Una mano que sujeta un sello" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Elegir un proceso y dibujarlo <strong>como si empezara hoy.</strong></div>
+</div></section>
+
+<section class="slide negro steps" data-chapter="Gestión por excepción" data-title="Gestión por excepción"><div class="inner">
+  <div class="kicker">Gestión por excepción</div>
+  <div class="statement">La persona no revisa las 500.<br><strong>Revisa las <span class="crt-accent" data-text="12 raras." style="font-weight:700">12 raras.</span></strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Tres procesos" data-title="Tres procesos"><div class="inner">
+  <div class="kicker">Tres procesos que conocéis</div>
+  <div class="trio cases">
+    <div class="step"><small>Facturas y pedidos</small><b>Conciliar</b>
+      <span><i>Hoy</i>Una persona cruza cientos de facturas con sus pedidos, una a una.</span>
+      <span><i>Parche</i>Un Excel más listo.</span>
+      <span><i>Rediseño</i>La IA cruza factura, pedido y sede. Solo te enseña las que no cuadran.</span></div>
+    <div class="step"><small>Seguridad de activos</small><b>Auditar</b>
+      <span><i>Hoy</i>Un cuestionario por activo y semanas persiguiendo evidencias.</span>
+      <span><i>Parche</i>Recordatorios automáticos.</span>
+      <span><i>Rediseño</i>La IA rellena lo que ya se sabe, pregunta solo lo que cambió y revisa si la evidencia sirve.</span></div>
+    <div class="step"><small>Mantenimiento de aplicaciones</small><b>Analizar</b>
+      <span><i>Hoy</i>Se controla el gasto total del mantenimiento.</span>
+      <span><i>Parche</i>Un cuadro de mando más.</span>
+      <span><i>Rediseño</i>La IA lee todas las incidencias, agrupa las causas y señala qué aplicación conviene rehacer.</span></div>
+  </div>
+</div></section>
+
+<section class="slide steps" data-title="Ya lo habéis hecho"><div class="inner">
+  <div class="kicker">Ya lo habéis hecho</div>
+  <div class="statement">La aplicación con más incidencias pasó a ser la que menos.<br><strong>No se arregló el ticket. Se rediseñó el flujo.</strong></div>
+  <div class="sub step">Con IA, ese análisis se puede hacer <strong>en todas las aplicaciones, cada mes.</strong></div>
+</div></section>
+
+<section class="slide steps shift-practice" data-title="Manos arriba · facturas"><div class="inner">
+  <div class="practice-top"><div class="kicker">Manos arriba</div></div>
+  <div class="statement">La IA concilia 500 facturas y acierta en el <strong>97 %.</strong><br>¿Qué hace la persona que las revisaba?</div>
+  <div class="practice-flow"><span>Las sigue revisando todas</span><span>Se fía y aprueba</span><span data-answer>Revisa las que no cuadran y una muestra al azar</span></div>
+  <div class="practice-reveal step"><b>Su trabajo cambia, no desaparece</b><p>Pasa de revisar facturas a vigilar el sistema y mantener sus reglas.</p><p class="practice-debate">¿Le habéis preguntado qué haría con ese tiempo?</p></div>
+</div></section>
+
+<section class="slide steps" data-title="Tres bufetes"><div class="inner">
+  <div class="kicker" style="display:flex;align-items:center;flex-wrap:wrap;gap:1.2em"><img src="img/anthropic-wordmark.svg" alt="Anthropic" width="570" height="64" style="width:clamp(120px,12vw,180px);height:auto"><span>Noviembre de 2026</span></div>
+  <div class="statement" style="font-size:clamp(26px,3.4vw,50px)">Tres bufetes. <strong>La misma IA.</strong></div>
+  <div class="trio">
+    <div class="step bad"><small>Bufete uno</small><b>Automatizó</b>
+      <span><i>La tarea</i>Archivar cartas. Cinco minutos cada una, a mano.</span>
+      <span><i>Qué hicieron</i>Un desarrollador, un mes. La IA nombra y archiva cada carta.</span>
+      <span><i>Resultado</i>Más rápido. Los puestos de archivo, en riesgo.</span></div>
+    <div class="step"><small>Bufete dos</small><b>Se atascó</b>
+      <span><i>La tarea</i>Dar a cada abogado “un segundo cerebro”.</span>
+      <span><i>Qué hicieron</i>Adopción desigual. Miedo por los datos de clientes. Falta de tiempo.</span>
+      <span><i>Resultado</i>Nadie perdió su puesto. Casi nada mejoró.</span></div>
+    <div class="step good"><small>Bufete tres</small><b>Reorganizó</b>
+      <span><i>La tarea</i>Primero, las horas. Después, los primeros borradores.</span>
+      <span><i>Qué hicieron</i>Los júnior revisan cada borrador con un sénior. <strong>IT construye la plataforma segura.</strong></span>
+      <span><i>Resultado</i>Nadie perdió su puesto. Los júnior aprenden a juzgar un borrador.</span></div>
+  </div>
+  <div class="src">Fuente: Anthropic, “Working with AI”, 2026</div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 2 · Un proceso desde cero" data-title="Actividad 2 · Un proceso desde cero"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 2</div>
+    <div class="statement">Elegid <strong>un proceso.</strong> Dibujadlo como si la IA estuviera desde el principio.</div>
+    <div class="boxes">
+      <div><b>La IA lo hace</b>Sola, con revisión por muestreo</div>
+      <div><b>La IA propone · la persona decide</b>Borrador, ranking, alerta</div>
+      <div><b>Sigue siendo humano</b>Criterio, relación, firma</div>
+      <div class="new"><b>Trabajo nuevo</b>¿Qué aparece? ¿Quién lo hace?</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="25"></div>
+</div></section>
+
+<section class="slide steps" data-title="Puesta en común 2"><div class="inner">
+  <div class="act-tag">Actividad 2 · en voz alta</div>
+  <div class="statement">Enseñadnos la <strong>cuarta caja.</strong></div>
+  <div class="sub">¿Qué trabajo nuevo aparece? <strong>¿Quién lo hará?</strong></div>
+  <div class="statement step" style="margin-top:4vh">¿Se lo habéis dicho?</div>
+</div></section>
+
+<section class="slide negro" data-title="Fin del bloque 2"><div class="inner">
+  <div class="gigante">La IA no elimina trabajo.<br><strong><span class="crt-accent" data-text="Lo mueve.">Lo mueve.</span></strong></div>
+</div></section>
+
+<!-- ============================ BLOQUE 3 ============================ -->
+
+<section class="slide chapter" data-act="3" data-chapter="3 · Crea valor nuevo"><div class="act-num" aria-hidden="true"><span class="crt-accent" data-text="3">3</span></div><div class="inner">
+  <div class="gigante">Crea<br><strong><span class="crt-accent" data-text="valor nuevo.">valor nuevo.</span></strong></div>
+</div></section>
+
+<section class="slide" data-title="Objetivo · bloque 3"><img class="art" src="img/art-crate.png" alt="Una máquina nueva todavía medio dentro de su caja" onload="this.closest('.slide').classList.add('has-art')" onerror="this.remove()"><div class="inner objective">
+  <div class="kicker">Objetivo</div>
+  <div class="statement">Hasta ahora, hacer lo mismo con menos.<br>Ahora, <strong>lo que hoy no hacéis porque no da tiempo.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Tres niveles"><div class="inner">
+  <div class="kicker">Tres niveles de valor</div>
+  <div class="trio">
+    <div class="step"><small>Nivel 1</small><b>Más barato</b><span>Lo mismo, con menos horas.</span></div>
+    <div class="step"><small>Nivel 2</small><b>Mejor</b><span>Más alcance, más profundidad, más calidad. Revisar el 100 %, no una muestra.</span></div>
+    <div class="step good"><small>Nivel 3</small><b>Distinto</b><span>Servicios que antes no existían.</span></div>
+  </div>
+  <div class="sub step">Casi todo lo que se hace hoy con IA está en el nivel 1.</div>
+</div></section>
+
+<section class="slide negro steps" data-title="Analizar todo"><div class="inner">
+  <div class="statement">Cuando analizar cuesta casi cero,<br><strong>se puede analizar <span class="crt-accent" data-text="todo." style="font-weight:700">todo.</span></strong></div>
+  <div class="sub step">Todas las incidencias. Todas las facturas. Todas las alertas. <strong>Cada mes.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Ideas para IT" data-title="Ideas para IT"><div class="inner">
+  <div class="kicker">Cinco ideas de valor nuevo para IT</div>
+  <ul class="lista compact">
+    <li class="step"><span class="n">01</span>De reactivo a preventivo<small>La supervisión avisa antes del fallo y explica por qué</small></li>
+    <li class="step"><span class="n">02</span>Cada área, su informe<small>El mismo dato, contado para quien lo lee</small></li>
+    <li class="step"><span class="n">03</span>Un agente de primer nivel<small>Resuelve dudas de IT con vuestros procedimientos</small></li>
+    <li class="step"><span class="n">04</span>Un catálogo de agentes<small>IT publica agentes seguros que el negocio reutiliza</small></li>
+    <li class="step"><span class="n">05</span>Datos listos para agentes<small>Consultar un sistema sin abrir un ticket</small></li>
+  </ul>
+</div></section>
+
+<section class="slide negro steps" data-title="Cada empleado, su informática"><div class="inner">
+  <div class="statement">Cada negocio quiere su propia informática.<br><strong>Con IA, cada empleado puede construir la suya.</strong></div>
+  <div class="sub step">El valor de IT pasa a ser <strong>la plataforma, los datos y las reglas.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="Un usuario nuevo"><div class="inner">
+  <div class="kicker">Un usuario nuevo</div>
+  <div class="statement">Vuestros sistemas tendrán un usuario nuevo:<br><strong>los agentes.</strong></div>
+  <div class="sub step">Lo que un agente no pueda consultar <strong>se quedará fuera.</strong></div>
+</div></section>
+
+<section class="slide steps" data-title="IA en la sombra"><div class="inner">
+  <div class="kicker">Mientras tanto</div>
+  <div class="dos">
+    <div class="step"><div class="big-n">75%</div><div class="big-l">de los trabajadores de oficina ya usa IA generativa</div></div>
+    <div class="step"><div class="big-n rust">78%</div><div class="big-l">de ellos trae sus propias herramientas</div></div>
+  </div>
+  <div class="sub step">La adopción ya está pasando. <strong>Con IT, o sin IT.</strong></div>
+  <div class="src">Fuente: Microsoft y LinkedIn, 2024 · 31.000 personas</div>
+</div></section>
+
+<section class="slide steps" data-title="Qué contar"><div class="inner">
+  <div class="kicker">Cómo se mide</div>
+  <div class="statement">Hoy contáis <strong>horas ahorradas.</strong><br>Contad también <strong>lo que antes no se hacía.</strong></div>
+  <ul class="lista compact labels" style="margin-top:3.5vh">
+    <li class="step"><span class="n">HORAS</span>Tiempo liberado, medido en trabajo real</li>
+    <li class="step"><span class="n">USO</span>Personas que lo usan cada semana</li>
+    <li class="step"><span class="n">CALIDAD</span>Errores evitados, cobertura del 100 %</li>
+    <li class="step"><span class="n">NUEVO</span>Servicios que antes no existían</li>
+  </ul>
+</div></section>
+
+<section class="slide steps" data-chapter="Cómo elegir" data-title="Cómo elegir"><div class="inner">
+  <div class="kicker">Cómo elegir</div>
+  <div class="statement">Una idea brillante <strong>sin dueño</strong> vale exactamente cero.</div>
+  <div class="mult">
+    <div><b>Valor</b><span>¿Ahorra o crea algo que importe?</span></div><i>×</i>
+    <div><b>Frecuencia</b><span>¿Cuántas veces pasa?</span></div><i>×</i>
+    <div><b>Facilidad</b><span>¿Se puede probar en un mes?</span></div><i>×</i>
+    <div><b>Dueño</b><span>¿Hay alguien con nombre?</span></div>
+  </div>
+  <div class="sub step">Puntuad de 0 a 5. Multiplicad. <strong>5 × 5 × 5 × 0 = <span class="crt-accent crt-rust" data-text="0">0</span></strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Actividad 3 · Vuestra cartera" data-title="Actividad 3 · Vuestra cartera"><div class="inner exercise">
+  <div>
+    <div class="act-tag">Actividad 3</div>
+    <div class="statement">Vuestra cartera: <strong>un caso de eficiencia y uno de valor nuevo.</strong></div>
+    <div class="boxes">
+      <div><b>Eficiencia</b>Del mapa de la actividad 1</div>
+      <div><b>Valor nuevo</b>Algo que hoy no hacéis</div>
+      <div><b>Puntuación</b>Valor × frecuencia × facilidad × dueño</div>
+      <div class="new"><b>Primer paso</b>Qué haréis en 30 días, y quién</div>
+    </div>
+  </div>
+  <div class="timer" data-minutes="20"></div>
+</div></section>
+
+<section class="slide" data-title="Puesta en común 3"><div class="inner">
+  <div class="act-tag">Actividad 3 · dos minutos por grupo</div>
+  <ul class="lista">
+    <li><span class="n">01</span>El caso, en una frase</li>
+    <li><span class="n">02</span>A quién le cambia el trabajo</li>
+    <li><span class="n">03</span>La puntuación, y el punto más débil</li>
+    <li><span class="n">04</span>El primer paso en 30 días, con nombre</li>
+  </ul>
+  <div class="sub">Si no podéis rellenar una línea, <strong>ese es vuestro siguiente paso.</strong></div>
+</div></section>
+
+<section class="slide steps" data-chapter="Después de hoy" data-title="Después de hoy"><div class="inner">
+  <div class="kicker">Después de hoy</div>
+  <ul class="lista">
+    <li class="step"><span class="n">01</span>Recogemos todos los casos</li>
+    <li class="step"><span class="n">02</span>Los priorizamos con la dirección</li>
+    <li class="step"><span class="n">03</span>Arrancamos los tres primeros, con dueño</li>
+  </ul>
+</div></section>
+
+<section class="slide negro steps tower" data-chapter="La gráfica de verdad" data-title="La gráfica de verdad">
+  <canvas class="tw-canvas" aria-label="Gráfica: duración de las tareas que una IA termina sola, de cinco minutos en 2023 a cuarenta horas en noviembre de 2026, con una tendencia que llega a 200 horas en julio de 2027"></canvas>
+  <div class="tw-cap"><small>¿Cuánto dura una tarea que la IA termina sola?</small>2023: cinco minutos. 2025: <b>casi cinco horas.</b></div>
+  <div class="step tw" data-cap="&lt;small&gt;Un año después&lt;/small&gt;Noviembre de 2026: &lt;b&gt;cuarenta horas.&lt;/b&gt;"></div>
+  <div class="step tw" data-cap="&lt;small&gt;Si la tendencia sigue&lt;/small&gt;Julio de 2027: &lt;b class=&quot;r&quot;&gt;doscientas horas.&lt;/b&gt; Cinco semanas de trabajo."></div>
+  <div class="step tw" data-cap="Las predicciones exactas no sirven.&lt;br&gt;&lt;b&gt;La dirección, sí.&lt;/b&gt;"></div>
+  <div class="src">Fuente: METR, noviembre de 2026 · tareas que la IA completa la mitad de las veces · discontinua: tendencia, no medida</div>
+</section>
+
+<section class="slide negro" data-title="La barca"><div class="inner">
+  <div class="statement">La barca va a salir igual.<br><strong>Mejor estar <span class="crt-accent" data-text="dentro." style="font-weight:700">dentro.</span></strong></div>
+</div></section>
+
+<section class="slide cover" data-chapter="Gracias"><div class="inner">
+  <div class="gigante">Gracias.</div>
+  <div class="presenter">Javier Fuentes Ibáñez</div>
+</div>
+<div class="brand">ENGIE</div>
+</section>
+
+<script src="stage.js"></script>
+<script src="tower.js"></script>
+</body>
+</html>
