@@ -23,3 +23,16 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - **Regla de dos de tres:** equipo de seguridad de IA de Meta (octubre de 2025), frente a la inyección de instrucciones.
 - **Árbol de decisión, guardarraíles/harness, identidad y métricas por agente:** adaptados del deck de Serveo.
 - **Context rot:** Chroma, "Context Rot: How Increasing Input Tokens Impacts LLM Performance" (2025), 18 modelos. Liu et al., "Lost in the Middle: How Language Models Use Long Contexts" (2023).
+
+## IA en la sombra
+- MIT NANDA, "The GenAI Divide: State of AI in Business 2025" (agosto de 2025): 40 % de empresas con licencia oficial; empleados de más del 90 % usan IA personal.
+- Cyberhaven, 2026 AI Adoption & Risk Report: 39,7 % de los movimientos de datos hacia IA son sensibles; 32,3 % del uso de ChatGPT con cuentas personales.
+- IBM y Ponemon, Cost of a Data Breach 2025: 20 % de brechas ligadas a IA en la sombra; +670.000 $ en empresas con mucha IA en la sombra; 97 % sin controles de acceso; 63 % sin política de IA.
+- Gartner (2025): más del 40 % de empresas con incidentes por IA no autorizada en 2030; encuesta a 302 responsables, 69 %. Gartner (2023): 75 % de empleados creará tecnología fuera de IT en 2027, frente a 41 % en 2022.
+- Agentes en la sombra y plan de 90 días: hilo de @thmslj ("AI Governance is plumbing", 7/11/2026), vía el second brain.
+
+## Ingeniería (del second brain)
+- NVIDIA AVO y ARC-AGI-3 (Claude Opus 5, 30 % → 100 %); LangChain en Terminal Bench 2.0 (puesto 30 → top 5); Wavestone AI Lab, 11 agentes y 7 piezas (2026).
+- Alex Komoroske, "Bits and Bobs" (9/11/2026): tokens solo para lo sorprendente.
+- Thomas Dullien, "An age of experimentation", BlueHat Asia 2026: 52 ejecuciones emparejadas para detectar un 1 %.
+- "Un capataz, no una fábrica": nota del second brain sobre atención continua al software en producción (2026).
