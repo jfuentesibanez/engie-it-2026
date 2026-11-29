@@ -43,3 +43,4 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - 22 días y 17 minutos; gobierno británico con 1.000 licencias de Copilot (72 % satisfechos, sin mejora medible): nota del second brain sobre rediseñar antes de automatizar (2026). Pendiente de contrastar con la fuente original.
 - Paradoja de Jevons: W. S. Jevons, "The Coal Question" (1865).
 - Anatomía de una llamada: cifras ilustrativas.
+- Enjambres: Toby Ord, "Swarm scaling" (21/9/2026, editado 27/9/2026), https://www.tobyord.com/writing/swarm-scaling. λ ajustado con Claude Opus 5: BrowseComp 0,68 [0,63–0,76], SEC-Bench Pro 0,57 [0,52–0,61], Terminal-Bench 0,48 [0,40–0,57]. Los ejemplos de enjambres de 1.200 y 10.000 agentes del mismo texto vienen de prensa y no se usan.
