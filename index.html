@@ -178,6 +178,8 @@ body.is-blackout .blackout { display:block; }
 .slide.foto { padding:0; background:#0B1A2E; }
 .slide.foto > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .slide.foto.contain > img { object-fit:contain; padding:5vh 5vw 9vh; }
+.slide.foto.claro { background:#fff; }
+.slide.foto.contain:not(:has(.cap))::after { display:none; }
 .slide.foto.on > img { animation:kenburns 14s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes kenburns { from { transform:scale(1.14); filter:brightness(.6); } 25% { filter:brightness(1); } to { transform:scale(1); } }
 .foto .cap { position:absolute; left:6vw; bottom:9vh; max-width:70vw; color:#F6F7F8; font-size:clamp(22px,3vw,42px); line-height:1.2; font-weight:600; text-shadow:0 3px 18px rgba(0,0,0,.85); }
@@ -586,6 +588,17 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 </div>
 <img class="brand" src="img/engie-logo.png" alt="ENGIE">
 </section>
+
+<section class="slide foto contain" data-title="Grigori Perelman"><img src="img/perelman.png" alt="Grigori Perelman en una parada de autobús de San Petersburgo"></section>
+
+<section class="slide foto contain claro" data-title="Los siete Problemas del Milenio"><img src="img/millennium.png" alt="Los siete Problemas del Milenio del Instituto Clay"></section>
+
+<section class="slide steps" data-title="Criptógrafos en guardia"><div class="inner">
+  <div class="kicker">Este fin de semana · cirg.org</div>
+  <div class="statement">21 de los mejores criptógrafos del mundo montan un grupo para <strong>gestionar roturas de cifrado.</strong></div>
+  <div class="sub step">Boneh (Stanford), Green (Johns Hopkins), Kalai y Vaikuntanathan (MIT), Heninger (UC San Diego)… Su primer comunicado: “aún no publicado”.</div>
+  <div class="src">Cryptography Incident Review Group, 28–29/11/2026. Nadie ha demostrado una rotura práctica de RSA ni de curvas elípticas.</div>
+</div></section>
 
 <section class="slide negro" data-title="Para qué"><div class="inner">
   <div class="statement">Ya usáis IA cada día.<br><strong>La pregunta es <span class="crt-accent" data-text="para qué." style="font-weight:700">para qué.</span></strong></div>

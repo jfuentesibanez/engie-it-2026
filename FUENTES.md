@@ -8,6 +8,8 @@ Cifras reutilizadas del deck de CDP Roma (verificadas allí; ver `../cdp-roma-20
 - **75 % / 78 %:** Microsoft y LinkedIn, Work Trend Index 2024, 31.000 personas. https://news.microsoft.com/source/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/
 - **Fábricas, 1900:** Paul David, "The Dynamo and the Computer", 1990. Foto: HAER, Library of Congress, dominio público.
 - **Gráfica METR:** horizonte de tarea al 50 %, actualización del 20/11/2026. 40 h en noviembre de 2026; 200 h en julio de 2027 por extrapolación. Algunas cifras intermedias (GPT-4, Opus 4.5) citadas de memoria. https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- **Perelman y Problemas del Milenio:** imágenes reutilizadas del deck de Roche Oftalmo (la infografía es de @eeanimation). Clay Mathematics Institute, https://www.claymath.org/millennium-problems/
+- **cirg.org:** Cryptography Incident Review Group, visto el 30/11/2026: 21 miembros, comunicado 1 "aún no publicado". https://cirg.org/ · Prensa: https://thefactum.ai/articles/286c18db-9888-47ef-a04c-9622a2cac8d1 , https://chipdispatch.com/articles/21-cryptographers-form-incident-review-group-as-ai-factoring-rumors-spread . El rumor de un avance de criptoanálisis por IA no está verificado; no va en pantalla.
 - **Ilustraciones** (`art-*.png`): generadas con IA para el deck de CDP.
 - **Datos internos de ENGIE** (procesos, aplicación rediseñada, herramientas): de la tutoría con dirección de IT. No llevan cifras en pantalla.
 
