@@ -460,6 +460,7 @@ body.dark-slide .foot img.logo.w { display:inline; filter:none; opacity:.85; }
 .arbol .ar.hot { background:#0079C8; } .arbol .ar.hot * { color:#fff !important; }
 .arbol .an { grid-column:1 / -1; width:fit-content; font-size:clamp(10px,.85vw,12px); letter-spacing:.16em; text-transform:uppercase; color:var(--grey); padding:.4vh 0 .4vh 2.2vw; border-left:2px solid var(--line); margin-left:1.6vw; }
 .arbol .an + .aq { margin-top:0; }
+.arbol .an { opacity:0; transition:opacity .35s ease; } .arbol .an:has(+ .aq.on) { opacity:1; }
 .niveles { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4vw; margin-top:1vh; }
 .niveles > div { border:1.5px solid var(--line); background:#fff; display:flex; flex-direction:column; }
 .niveles header { background:#3D5068; color:#fff; padding:1.4vh 1.2vw; }
